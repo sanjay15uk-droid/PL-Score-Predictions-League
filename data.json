@@ -13106,29 +13106,29 @@
           "id": "fx_8nlsoo6",
           "home": "Brighton",
           "away": "Newcastle",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "1"
         },
         {
           "id": "fx_ytb3wj3",
           "home": "Crystal Palace",
           "away": "Hull",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "2",
+          "actualAway": "3"
         },
         {
           "id": "fx_p9uyir8",
           "home": "Fulham",
           "away": "Bournemouth",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "1",
+          "actualAway": "2"
         },
         {
           "id": "fx_a5bza1u",
           "home": "Sunderland",
           "away": "Spurs",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "2"
         },
         {
           "id": "fx_bnb2pzr",
