@@ -13071,36 +13071,36 @@
           "id": "fx_svcbq27",
           "home": "Nottingham Forest",
           "away": "Chelsea",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "3",
+          "actualAway": "2"
         },
         {
           "id": "fx_bzzqbqp",
           "home": "Leeds",
           "away": "Coventry",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "3",
+          "actualAway": "0"
         },
         {
           "id": "fx_u8kg0pw",
           "home": "Man Utd",
           "away": "Brentford",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "4"
         },
         {
           "id": "fx_u0b7176",
           "home": "Ipswich",
           "away": "Aston Villa",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "2",
+          "actualAway": "2"
         },
         {
           "id": "fx_rpxk7kx",
           "home": "Everton",
           "away": "Liverpool",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "1",
+          "actualAway": "1"
         },
         {
           "id": "fx_8nlsoo6",
@@ -13475,118 +13475,34 @@
             "away": "2"
           }
         },
-        "m_01": {
+        "m_04": {
           "fx_svcbq27": {
-            "home": "3",
-            "away": "2"
+            "home": "2",
+            "away": "1"
           },
           "fx_bzzqbqp": {
             "home": "2",
-            "away": "1"
+            "away": "0"
           },
           "fx_u8kg0pw": {
-            "home": "2",
-            "away": "2"
-          },
-          "fx_u0b7176": {
-            "home": "0",
-            "away": "1"
-          },
-          "fx_rpxk7kx": {
-            "home": "1",
-            "away": "3"
-          },
-          "fx_8nlsoo6": {
             "home": "3",
             "away": "1"
           },
-          "fx_ytb3wj3": {
-            "home": "2",
-            "away": "2"
-          },
-          "fx_p9uyir8": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_a5bza1u": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_bnb2pzr": {
-            "home": "2",
-            "away": "1"
-          }
-        },
-        "m_16": {
-          "fx_svcbq27": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_bzzqbqp": {
-            "home": "1",
-            "away": "0"
-          },
-          "fx_u8kg0pw": {
-            "home": "0",
-            "away": "2"
-          },
           "fx_u0b7176": {
             "home": "0",
             "away": "1"
           },
           "fx_rpxk7kx": {
-            "home": "0",
-            "away": "2"
+            "home": "1",
+            "away": "1"
           },
           "fx_8nlsoo6": {
-            "home": "0",
-            "away": "1"
-          },
-          "fx_ytb3wj3": {
-            "home": "1",
+            "home": "3",
             "away": "0"
-          },
-          "fx_p9uyir8": {
-            "home": "1",
-            "away": "0"
-          },
-          "fx_a5bza1u": {
-            "home": "0",
-            "away": "1"
-          },
-          "fx_bnb2pzr": {
-            "home": "1",
-            "away": "3"
-          }
-        },
-        "m_13": {
-          "fx_svcbq27": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_bzzqbqp": {
-            "home": "2",
-            "away": "1"
-          },
-          "fx_u8kg0pw": {
-            "home": "2",
-            "away": "1"
-          },
-          "fx_u0b7176": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_rpxk7kx": {
-            "home": "1",
-            "away": "2"
-          },
-          "fx_8nlsoo6": {
-            "home": "1",
-            "away": "2"
           },
           "fx_ytb3wj3": {
             "home": "2",
-            "away": "0"
+            "away": "2"
           },
           "fx_p9uyir8": {
             "home": "1",
@@ -13598,11 +13514,16 @@
           },
           "fx_bnb2pzr": {
             "home": "2",
-            "away": "1"
+            "away": "0"
           }
         }
       },
-      "chips": {}
+      "chips": {
+        "m_04": {
+          "double": true,
+          "tripleFixtureId": null
+        }
+      }
     }
   },
   "prize": {
