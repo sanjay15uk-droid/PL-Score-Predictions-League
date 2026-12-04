@@ -703,6 +703,7 @@ function renderGameweek(){
   `;
 
   if(gw.fixtures.length>0 && DATA.members.length>0){
+    if(isEditor) html += renderOutstanding(gw);
     if(editable) html += renderPastePanel(gw);
     html += `
     <div style="margin-bottom:24px;">
@@ -1073,6 +1074,53 @@ function markDuplicates(blocks){
     if(b.dupe) b.include = false;
   });
 }
+// How complete is each player's set for this gameweek?
+function predStatus(gw, memberId){
+  const p = (gw.predictions||{})[memberId] || {};
+  const missing = (gw.fixtures||[]).filter(fx=>{ const v=p[fx.id]; return !v || v.home==="" || v.away==="" || v.home==null || v.away==null; });
+  return {done:(gw.fixtures||[]).length-missing.length, missing};
+}
+function outstandingPlayers(gw){
+  return sortedMembers().map(m=>({m, ...predStatus(gw, m.id)})).filter(x=>x.missing.length>0);
+}
+function reminderText(n){
+  const gw = getGW(n); const out = outstandingPlayers(gw);
+  const lines = [`⏰ Gameweek ${n} predictions still needed from:`, ``];
+  out.forEach(x=>{
+    const name = x.m.name.trim();
+    if(x.done===0) lines.push(`• ${name}`);
+    else lines.push(`• ${name} — missing ${x.missing.map(f=>f.home+" v "+f.away).join(", ")}`);
+  });
+  lines.push(``, `Get them in before 1 min to kick-off or it's 0–0 across the board! ⚽`);
+  return lines.join("\n");
+}
+async function copyReminder(){
+  const text = reminderText(gwNum);
+  try{
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copyReminderBtn");
+    if(btn){ const old = btn.textContent; btn.textContent = "✓ Copied!"; setTimeout(()=>{ btn.textContent = old; }, 2000); }
+  }catch(e){ window.prompt("Copy this text manually:", text); }
+}
+function renderOutstanding(gw){
+  const out = outstandingPlayers(gw);
+  const total = DATA.members.length;
+  if(out.length===0) return `<div style="margin-bottom:12px;font-size:12px;font-weight:600;padding:8px 12px;border-radius:8px;background:#D9FFEF;color:#0A5C39;">✓ All ${total} players' predictions are in</div>`;
+  return `
+    <div class="card" style="padding:12px 14px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="font-size:13px;text-transform:uppercase;color:#666;margin:0;">Still to send · ${out.length} of ${total}</h3>
+        <button id="copyReminderBtn" class="btn" onclick="copyReminder()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;">📋 Copy reminder for WhatsApp</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${out.map(x=> x.done===0
+          ? `<span style="font-size:12px;padding:4px 9px;border-radius:999px;background:#FBE4E4;color:var(--red);font-weight:600;">${esc(x.m.name.trim())}</span>`
+          : `<span title="Missing: ${esc(x.missing.map(f=>f.home+' v '+f.away).join(', '))}" style="font-size:12px;padding:4px 9px;border-radius:999px;background:#FDF1DA;color:#6B4E12;font-weight:600;">${esc(x.m.name.trim())} · ${x.done}/${gw.fixtures.length}</span>`
+        ).join("")}
+      </div>
+      ${out.some(x=>x.done>0) ? `<div style="font-size:11px;color:#888;margin-top:6px;">Amber = sent some but not all; the reminder lists which games they're missing.</div>` : ``}
+    </div>`;
+}
 function togglePastePanel(){ pasteState.open = !pasteState.open; pasteState.done=""; render(); }
 function onPasteInput(v){ pasteState.text = v; }
 async function pasteFromClipboard(){
@@ -1112,6 +1160,8 @@ function renderPastePanel(gw){
   if(!pasteState.open){
     return `<div style="margin-bottom:16px;">${btn("📥 Paste predictions from WhatsApp / iMessage","togglePastePanel()",true)}</div>`;
   }
+  const isComplete = id => predStatus(gw, id).missing.length===0;
+  const pickedElsewhere = (id, i) => pasteState.blocks.some((o,j)=> j!==i && o.memberId===id && o.include);
   const hasPreds = id => { const p=gw.predictions[id]||{}; return Object.values(p).some(v=>v && v.home!=="" && v.away!==""); };
   const ready = pasteState.blocks.filter(b=>b.include && b.memberId && !b.problem).length;
   const blocksHtml = pasteState.blocks.map((b,i)=>{
@@ -1131,9 +1181,12 @@ function renderPastePanel(gw){
       </div>
       <select onchange="setPasteMember(${i}, this.value)" style="width:100%;margin-bottom:8px;">
         <option value="">— Which player is this? —</option>
-        ${members.map(m=>`<option value="${m.id}" ${m.id===b.memberId?'selected':''}>${esc(m.name)}</option>`).join("")}
+        ${members.filter(m=> m.id===b.memberId || (!isComplete(m.id) && !pickedElsewhere(m.id, i))).map(m=>{
+          const st = predStatus(gw, m.id);
+          return `<option value="${m.id}" ${m.id===b.memberId?'selected':''}>${esc(m.name.trim())}${st.done>0 && st.missing.length ? ` (${st.done}/${gw.fixtures.length} in)` : (st.missing.length===0 ? ' (already in)' : '')}</option>`;
+        }).join("")}
       </select>
-      ${b.memberId && hasPreds(b.memberId) && !b.problem ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">Already has predictions this week — these will replace them.</div>` : ``}
+      ${b.memberId && hasPreds(b.memberId) && !b.problem ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">⚠ Already has predictions this week — these will replace them. If this isn't a correction, pick someone else.</div>` : ``}
       ${b.dupe ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">Older message — a later one from this player is used instead. Tick this to use it instead.</div>` : ``}
       ${b.problem ? `<div style="font-size:12px;color:var(--red);font-weight:600;margin-bottom:6px;">⚠ ${esc(b.problem)} — fix the text above and tap Read again, or enter this one by hand.</div>` : ``}
       ${b.warn ? `<div style="font-size:12px;color:#6B4E12;font-weight:600;margin-bottom:6px;">⚠ ${esc(b.warn)}</div>` : ``}
