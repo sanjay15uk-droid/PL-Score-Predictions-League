@@ -887,7 +887,9 @@ function parseScoreLine(raw){
   if((m = line.match(/^(.*?[a-z].*?)\s+(\d{1,2})\s*(?:v|vs|v\.|-|–|—)\s*(.*?[a-z].*?)\s+(\d{1,2})\s*$/i)))
     return {home:m[2], away:m[4], homeText:m[1], awayText:m[3]};
   // "2-1", "2 - 1", "2–1", "2:1", optionally with team names either side
-  if((m = line.match(/(\d{1,2})\s*[-–—:]\s*(\d{1,2})/))){
+  if((m = line.match(/(?:^|[^\d\/.])(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?![\d\/.])/)) && +m[1]<=15 && +m[2]<=15 && !/\b(?:am|pm|ko|kick|kickoff|deadline)\b/i.test(line)){
+    m.index += m[0].length - m[0].replace(/^[^\d]/,"").length;
+    m[0] = m[0].replace(/^[^\d]/,"");
     const before = line.slice(0, m.index).trim(), after = line.slice(m.index+m[0].length).trim();
     let homeText="", awayText="";
     const vs = before.split(/\s+(?:v|vs|v\.|versus)\s+/i);
@@ -999,9 +1001,19 @@ function buildPasteBlocks(text, gw){
     const chipNote = /double|triple|⚡|★|⭐/i.test(b.lines.join(" ")) ? "Mentions a chip (⚡/★) — set that by hand" : "";
     out.push({sender:b.sender, key:senderKey(b.sender), memberId:g.id, how:g.how, preds, problem, chipNote, include:!problem});
   });
+  markDuplicates(out);
   return out;
 }
 
+// If one player has two good messages (e.g. sent a correction), keep the latest.
+function markDuplicates(blocks){
+  const last = {};
+  blocks.forEach((b,i)=>{ if(b.memberId && !b.problem) last[b.memberId]=i; });
+  blocks.forEach((b,i)=>{
+    b.dupe = !!(b.memberId && !b.problem && last[b.memberId]!==i);
+    if(b.dupe) b.include = false;
+  });
+}
 function togglePastePanel(){ pasteState.open = !pasteState.open; pasteState.done=""; render(); }
 function onPasteInput(v){ pasteState.text = v; }
 async function pasteFromClipboard(){
@@ -1015,7 +1027,7 @@ function readPaste(){
   render();
 }
 function clearPaste(){ pasteState = {open:true, text:"", blocks:[], done:""}; render(); }
-function setPasteMember(i, id){ const b=pasteState.blocks[i]; b.memberId=id; b.how=id?"picked":""; render(); }
+function setPasteMember(i, id){ const b=pasteState.blocks[i]; b.memberId=id; b.how=id?"picked":""; b.include=!b.problem; markDuplicates(pasteState.blocks); render(); }
 function setPasteInclude(i, on){ pasteState.blocks[i].include = on; render(); }
 function applyPaste(){
   if(!isEditor || getGW(gwNum).locked) return;
@@ -1023,7 +1035,7 @@ function applyPaste(){
   if(!use.length) return;
   const ids = use.map(b=>b.memberId);
   const dupe = ids.find((id,i)=>ids.indexOf(id)!==i);
-  if(dupe){ alert(`${DATA.members.find(m=>m.id===dupe).name} is picked for two messages — fix one of the dropdowns first.`); return; }
+  if(dupe){ alert(`${DATA.members.find(m=>m.id===dupe).name.trim()} is ticked for two messages — untick one first.`); return; }
   DATA.aliases = {...(DATA.aliases||{})};
   use.forEach(b=>{ if(b.key) DATA.aliases[b.key] = b.memberId; });
   const names = use.map(b=>DATA.members.find(m=>m.id===b.memberId).name.trim());
@@ -1063,6 +1075,7 @@ function renderPastePanel(gw){
         ${members.map(m=>`<option value="${m.id}" ${m.id===b.memberId?'selected':''}>${esc(m.name)}</option>`).join("")}
       </select>
       ${b.memberId && hasPreds(b.memberId) && !b.problem ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">Already has predictions this week — these will replace them.</div>` : ``}
+      ${b.dupe ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">Older message — a later one from this player is used instead. Tick this to use it instead.</div>` : ``}
       ${b.problem ? `<div style="font-size:12px;color:var(--red);font-weight:600;margin-bottom:6px;">⚠ ${esc(b.problem)} — fix the text above and tap Read again, or enter this one by hand.</div>` : ``}
       ${b.chipNote ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">⚡ ${b.chipNote}</div>` : ``}
       <div style="font-size:12px;display:flex;flex-direction:column;gap:2px;">${scoreList}</div>
