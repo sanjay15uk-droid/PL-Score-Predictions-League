@@ -15836,12 +15836,226 @@
             "home": "1",
             "away": "3"
           }
+        },
+        "m_09": {
+          "fx_ata6j5y": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_t2afpga": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_lq7brlk": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_byflpzx": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_pjc876i": {
+            "home": "3",
+            "away": "0"
+          },
+          "fx_3krxzdf": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_96omsyo": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_y9ly7ob": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_ezk5qzs": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_5t0m4o2": {
+            "home": "1",
+            "away": "2"
+          }
+        },
+        "m_16": {
+          "fx_ata6j5y": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_t2afpga": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_lq7brlk": {
+            "home": "0",
+            "away": "0"
+          },
+          "fx_byflpzx": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_pjc876i": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_3krxzdf": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_96omsyo": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_y9ly7ob": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_ezk5qzs": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_5t0m4o2": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_17": {
+          "fx_ata6j5y": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_t2afpga": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_lq7brlk": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_byflpzx": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_pjc876i": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_3krxzdf": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_96omsyo": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_y9ly7ob": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_ezk5qzs": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_5t0m4o2": {
+            "home": "1",
+            "away": "2"
+          }
+        },
+        "m_z5zkffs": {
+          "fx_ata6j5y": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_t2afpga": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_lq7brlk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_byflpzx": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_pjc876i": {
+            "home": "3",
+            "away": "1"
+          },
+          "fx_3krxzdf": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_96omsyo": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_y9ly7ob": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_ezk5qzs": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_5t0m4o2": {
+            "home": "0",
+            "away": "1"
+          }
+        },
+        "m_11": {
+          "fx_ata6j5y": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_t2afpga": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_lq7brlk": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_byflpzx": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_pjc876i": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3krxzdf": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_96omsyo": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_y9ly7ob": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_ezk5qzs": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_5t0m4o2": {
+            "home": "0",
+            "away": "2"
+          }
         }
       },
       "chips": {
         "m_12": {
           "double": true,
           "tripleFixtureId": null
+        },
+        "m_17": {
+          "double": false,
+          "tripleFixtureId": "fx_lq7brlk"
         }
       }
     }
@@ -15880,5 +16094,6 @@
     "m_15": 10,
     "m_18": 76
   },
-  "currentGameweek": 14
+  "currentGameweek": 14,
+  "aliases": {}
 }
