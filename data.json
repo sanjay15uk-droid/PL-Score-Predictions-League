@@ -15420,6 +15420,82 @@
           "tripleFixtureId": "fx_ic8gsip"
         }
       }
+    },
+    "14": {
+      "fixtures": [
+        {
+          "id": "fx_ata6j5y",
+          "home": "Chelsea",
+          "away": "Liverpool",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_t2afpga",
+          "home": "Bournemouth",
+          "away": "Hull",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_lq7brlk",
+          "home": "Villa",
+          "away": "Palace",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_byflpzx",
+          "home": "Leeds",
+          "away": "Ipswich",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_pjc876i",
+          "home": "United",
+          "away": "Coventry",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_3krxzdf",
+          "home": "Forest",
+          "away": "Brighton",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_96omsyo",
+          "home": "Brentford",
+          "away": "Man City",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_y9ly7ob",
+          "home": "Everton",
+          "away": "Fulham",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_ezk5qzs",
+          "home": "Necastle",
+          "away": "Sunderland",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_5t0m4o2",
+          "home": "Spurs",
+          "away": "Arsenal",
+          "actualHome": "",
+          "actualAway": ""
+        }
+      ],
+      "predictions": {},
+      "chips": {}
     }
   },
   "prize": {
@@ -15456,5 +15532,5 @@
     "m_15": 10,
     "m_18": 76
   },
-  "currentGameweek": 13
+  "currentGameweek": 14
 }
