@@ -198,6 +198,62 @@ async function loadData(){
   }catch(e){
     DATA = { members: [], gameweeks: {}, prize: {...DEFAULT_PRIZE} };
   }
+  BASE = clone(DATA);
+}
+
+// ---------- safe publishing ----------
+// The public site (GitHub Pages) can take a minute or two to show a new
+// data.json. If you reopen it in that window you get the OLD data, and
+// publishing that used to overwrite the newer version — losing whatever was
+// saved in between. Now we (a) load the true latest straight from GitHub when
+// editing is unlocked, and (b) merge on publish: only the things you changed
+// this session are written over the latest copy; everything else is kept.
+let BASE = null;   // the data as it was when this session loaded it
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function same(a,b){ return JSON.stringify(a)===JSON.stringify(b); }
+function isObj(o){ return o!==null && typeof o==="object" && !Array.isArray(o); }
+function merge3(base, local, remote){
+  if(same(local, base)) return remote;      // you didn't touch it → keep latest
+  if(same(remote, base)) return local;      // nobody else touched it → yours
+  if(isObj(local) && isObj(remote) && (base===undefined || isObj(base))){
+    const b = base || {}; const out = {};
+    new Set([...Object.keys(b), ...Object.keys(local), ...Object.keys(remote)]).forEach(k=>{
+      const inL = k in local, inR = k in remote, inB = k in b;
+      if(inB && !inL){ if(!same(remote[k], b[k]) && inR) out[k]=remote[k]; return; }   // you deleted it
+      if(inB && !inR){ if(!same(local[k], b[k])) out[k]=local[k]; return; }             // deleted elsewhere
+      const v = merge3(b[k], local[k], remote[k]);
+      if(v!==undefined) out[k]=v;
+    });
+    return out;
+  }
+  return local;                              // both changed the same value → yours wins
+}
+function decodeB64Json(b64){
+  return JSON.parse(decodeURIComponent(escape(atob(b64.replace(/\n/g,"")))));
+}
+async function fetchLatestFromGitHub(){
+  const {owner, repo} = ghInfo();
+  const headers = {"Accept":"application/vnd.github+json"};
+  if(ghToken) headers.Authorization = `token ${ghToken}`;
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data.json?ref=main&t=${Date.now()}`, {headers, cache:"no-store"});
+  if(!res.ok) throw new Error("Couldn't read current data.json (" + res.status + ")");
+  const j = await res.json();
+  let data;
+  if(j.content) data = decodeB64Json(j.content);
+  else { // very large files come back without inline content
+    const raw = await fetch(j.download_url + "?t=" + Date.now(), {cache:"no-store"});
+    data = await raw.json();
+  }
+  return {data, sha:j.sha};
+}
+async function loadLatestForEditing(){
+  try{
+    const {data} = await fetchLatestFromGitHub();
+    if(same(DATA, BASE)){ DATA = data; }           // no edits yet → just switch to latest
+    else { DATA = merge3(BASE, DATA, data); }       // keep any edits already made
+    BASE = clone(data);
+    render();
+  }catch(e){ /* offline / rate-limited — publish will still merge */ }
 }
 
 function ghInfo(){
@@ -222,24 +278,26 @@ async function publishLive(){
   const statusEl = document.getElementById("publishStatus");
   statusEl.textContent = "Publishing…";
   try{
-    const getRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data.json`, {
-      headers: { Authorization: `token ${ghToken}` }
-    });
-    if(!getRes.ok) throw new Error("Couldn't read current data.json (" + getRes.status + ")");
-    const getJson = await getRes.json();
-    const sha = getJson.sha;
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2))));
-    const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data.json`, {
-      method: "PUT",
-      headers: { Authorization: `token ${ghToken}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ message: "Update league data", content, sha })
-    });
+    let merged, putRes;
+    for(let attempt=0; attempt<3; attempt++){
+      const {data:remote, sha} = await fetchLatestFromGitHub();
+      merged = merge3(BASE, DATA, remote);
+      const content = btoa(unescape(encodeURIComponent(JSON.stringify(merged, null, 2))));
+      putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/data.json`, {
+        method: "PUT",
+        headers: { Authorization: `token ${ghToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Update league data", content, sha })
+      });
+      if(putRes.status!==409 && putRes.status!==422) break;   // 409/422 = changed underneath us → re-read and retry
+    }
     if(!putRes.ok){
       const errBody = await putRes.text();
       throw new Error("GitHub rejected the update (" + putRes.status + "): " + errBody.slice(0,200));
     }
-    statusEl.textContent = "Published — live for everyone.";
-    setTimeout(()=>{ statusEl.textContent = ""; }, 4000);
+    DATA = merged; BASE = clone(merged);
+    render();
+    const st = document.getElementById("publishStatus");
+    if(st){ st.textContent = "Published ✓ — saved. The public page can take a minute or two to catch up."; setTimeout(()=>{ st.textContent = ""; }, 6000); }
   }catch(e){
     statusEl.textContent = "";
     showManualExport("Automatic publish failed: " + e.message);
@@ -267,7 +325,7 @@ function onLockPillClick(){
   } else {
     const entered = prompt("Enter the PIN to enable editing:");
     if(entered === null) return;
-    if(entered.trim() === EDITOR_PIN){ isEditor = true; }
+    if(entered.trim() === EDITOR_PIN){ isEditor = true; render(); loadLatestForEditing(); return; }
     else { alert("Incorrect PIN."); return; }
   }
   render();
@@ -1181,6 +1239,7 @@ async function refreshIfViewer(){
   try{
     const res = await fetch('./data.json?t=' + Date.now());
     DATA = await res.json();
+    BASE = clone(DATA);
     render();
   }catch(e){
     // ignore transient failures, next check will retry
