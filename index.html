@@ -645,6 +645,7 @@ function renderGameweek(){
   `;
 
   if(gw.fixtures.length>0 && DATA.members.length>0){
+    if(editable) html += renderPastePanel(gw);
     html += `
     <div style="margin-bottom:24px;">
       <h3 style="font-size:13px;text-transform:uppercase;color:#666;margin-bottom:4px;">Predictions</h3>
@@ -815,6 +816,279 @@ function renderMembers(){
   `;
 }
 
+// ---------- paste predictions (WhatsApp / iMessage / text) ----------
+// Paste one or more messages, it reads the scores, works out who sent each
+// one, shows a preview, then fills the grid in one tap. Sender → player links
+// are saved in DATA.aliases so odd WhatsApp names only need picking once.
+let pasteState = { open:false, text:"", blocks:[], done:"" };
+
+const TEAM_ALIASES = {
+  "manutd":"united","manunited":"united","manchesterunited":"united","mufc":"united","manu":"united","utd":"united","united":"united","manchesterutd":"united",
+  "mancity":"city","manchestercity":"city","mcfc":"city","city":"city",
+  "tottenham":"spurs","tottenhamhotspur":"spurs","spurs":"spurs","thfc":"spurs",
+  "astonvilla":"villa","villa":"villa","avfc":"villa",
+  "crystalpalace":"palace","palace":"palace","cpfc":"palace",
+  "nottinghamforest":"forest","nottmforest":"forest","nottsforest":"forest","forest":"forest","nffc":"forest","notts":"forest",
+  "newcastle":"newcastle","newcastleunited":"newcastle","newcastleutd":"newcastle","nufc":"newcastle","toon":"newcastle","necastle":"newcastle",
+  "wolverhampton":"wolves","wolverhamptonwanderers":"wolves","wolves":"wolves",
+  "brightonandhovealbion":"brighton","brightonhovealbion":"brighton","brighton":"brighton","bha":"brighton",
+  "westham":"westham","westhamunited":"westham","whu":"westham","hammers":"westham",
+  "sheffieldunited":"sheffieldunited","sheffutd":"sheffieldunited","sheffieldutd":"sheffieldunited",
+  "leedsunited":"leeds","leedsutd":"leeds","lufc":"leeds",
+  "afcbournemouth":"bournemouth","bournemouth":"bournemouth","boro":"middlesbrough"
+};
+function teamKey(s){
+  let t = (s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+  if(!t) return "";
+  const joined = t.replace(/ /g,"");
+  if(TEAM_ALIASES[joined]) return TEAM_ALIASES[joined];
+  // Drop common suffixes ("Hull City", "Leeds United", "Arsenal FC")
+  const words = t.split(" ").filter(w=>!["fc","afc","the"].includes(w));
+  while(words.length>1 && ["city","united","utd","town","rovers","albion","athletic","wanderers","hotspur"].includes(words[words.length-1])) words.pop();
+  const j2 = words.join("");
+  return TEAM_ALIASES[j2] || j2;
+}
+function lev(a,b){
+  if(a===b) return 0; if(!a.length) return b.length; if(!b.length) return a.length;
+  let prev = Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];
+    for(let j=1;j<=b.length;j++) cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;
+  }
+  return prev[b.length];
+}
+function teamMatches(text, fixtureTeam){
+  const a = teamKey(text), b = teamKey(fixtureTeam);
+  if(!a || !b) return false;
+  if(a===b) return true;
+  if(a.length>=4 && b.length>=4 && (a.startsWith(b) || b.startsWith(a))) return true;
+  return a.length>=5 && b.length>=5 && lev(a,b)<=2;
+}
+// Which fixture does "Everton v Fulham" (or "Fulham v Everton") mean?
+// Returns {fx, swapped} or null.
+function matchFixture(homeText, awayText, fixtures){
+  const hits = [];
+  fixtures.forEach(fx=>{
+    if(teamMatches(homeText, fx.home) && (!awayText || teamMatches(awayText, fx.away))) hits.push({fx, swapped:false});
+    else if(awayText && teamMatches(homeText, fx.away) && teamMatches(awayText, fx.home)) hits.push({fx, swapped:true});
+  });
+  return hits.length===1 ? hits[0] : null;
+}
+
+// Pull a score out of one line. Returns null if the line has no score.
+function parseScoreLine(raw){
+  let line = raw.replace(/[‎‏‪-‮⁦-⁩]/g,"")
+                .replace(/^\s*\d{1,2}\s*[.)]\s+/,"")   // "1. " / "1) " numbering
+                .replace(/[★⭐️⚡]/g," ").trim();
+  if(!line) return null;
+  let m;
+  // "Everton 1 v Fulham 2" / "Everton 1 - Fulham 2"
+  if((m = line.match(/^(.*?[a-z].*?)\s+(\d{1,2})\s*(?:v|vs|v\.|-|–|—)\s*(.*?[a-z].*?)\s+(\d{1,2})\s*$/i)))
+    return {home:m[2], away:m[4], homeText:m[1], awayText:m[3]};
+  // "2-1", "2 - 1", "2–1", "2:1", optionally with team names either side
+  if((m = line.match(/(\d{1,2})\s*[-–—:]\s*(\d{1,2})/))){
+    const before = line.slice(0, m.index).trim(), after = line.slice(m.index+m[0].length).trim();
+    let homeText="", awayText="";
+    const vs = before.split(/\s+(?:v|vs|v\.|versus)\s+/i);
+    if(vs.length===2){ homeText=vs[0]; awayText=vs[1]; }
+    else if(/[a-z]/i.test(before) && /[a-z]/i.test(after)){ homeText=before; awayText=after; }  // "Chelsea 1-2 Liverpool"
+    else if(/[a-z]/i.test(before)){ homeText=before; }
+    return {home:m[1], away:m[2], homeText:homeText.replace(/[:\-–]+$/,"").trim(), awayText:awayText.trim()};
+  }
+  // bare "2 1"
+  if((m = line.match(/^(\d{1,2})\s+(\d{1,2})$/))) return {home:m[1], away:m[2], homeText:"", awayText:""};
+  return null;
+}
+
+function nameTokens(s){
+  return (s||"").toLowerCase().replace(/^[\s~]+/,"").replace(/\+?\d[\d\s]{6,}/g," ").replace(/[^a-zÀ-ɏ' ]/g," ").split(/\s+/).filter(Boolean);
+}
+function senderKey(s){
+  const toks = nameTokens(s);
+  if(toks.length) return toks.join(" ");
+  const digits = (s||"").replace(/\D/g,"");
+  return digits ? "tel:"+digits.slice(-10) : "";
+}
+// Guess which player a WhatsApp sender name belongs to.
+function guessMember(sender){
+  if(!sender) return {id:"", how:""};
+  const key = senderKey(sender);
+  const aliases = DATA.aliases || {};
+  if(key && aliases[key] && DATA.members.some(m=>m.id===aliases[key])) return {id:aliases[key], how:"saved"};
+  const st = nameTokens(sender);
+  if(!st.length) return {id:"", how:""};
+  const ms = DATA.members.map(m=>({m, t:nameTokens(m.name)})).filter(x=>x.t.length);
+  const one = arr => arr.length===1 ? arr[0].m.id : "";
+  let id;
+  if((id = one(ms.filter(x=>x.t.join(" ")===st.join(" "))))) return {id, how:"exact"};
+  // Every word of the player's name is in the sender ("Connor Allison Control Room")
+  const contained = ms.filter(x=>x.t.every(w=>st.includes(w)));
+  if((id = one(contained))) return {id, how:"guess"};
+  // Every word of the sender is in one player's name ("Connor")
+  if((id = one(ms.filter(x=>st.every(w=>x.t.includes(w)))))) return {id, how:"guess"};
+  // First name + surname initial ("Ben F")
+  if(st.length>=2) {
+    const ini = ms.filter(x=>x.t[0]===st[0] && x.t.length>1 && x.t[x.t.length-1][0]===st[1][0]);
+    if((id = one(ini))) return {id, how:"guess"};
+  }
+  // Small typos in the full name
+  if((id = one(ms.filter(x=>lev(x.t.join(" "), st.join(" "))<=2)))) return {id, how:"guess"};
+  return {id:"", how:""};
+}
+
+// WhatsApp headers: "[04/12/2026, 09:40:12] Liam Jose: 2-3" (iPhone)
+// or "04/12/2026, 09:40 - Liam Jose: 2-3" (Android)
+const WA_HEADER = [
+  /^\s*\[([^\]]*\d{1,2}[:.]\d{2}[^\]]*)\]\s*([^:]{1,80}?):\s?(.*)$/,
+  /^\s*(\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4},?\s+\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?)\s+[-–]\s+([^:]{1,80}?):\s?(.*)$/i
+];
+function splitMessages(text, nFixtures){
+  const blocks = []; let cur = null;
+  const start = sender => { cur = {sender:sender||"", lines:[]}; blocks.push(cur); };
+  text.replace(/\r/g,"").split("\n").forEach(raw=>{
+    const line = raw.replace(/[‎‏]/g,"");
+    let hm = null;
+    for(const re of WA_HEADER){ hm = line.match(re); if(hm) break; }
+    if(hm){
+      const sender = hm[2].replace(/^[\s~]+/,"").trim();
+      // Same sender carrying on (scores split over several messages) → keep one
+      // block until it has a full set; otherwise it's a new message
+      const curCount = cur ? cur.lines.filter(l=>parseScoreLine(l)).length : 0;
+      if(!(cur && cur.sender===sender && curCount < nFixtures)) start(sender);
+      cur.lines.push(hm[3]);
+      return;
+    }
+    // A line that's just a player's name (e.g. "~ Liam Jose") starts a new block
+    if(!/\d/.test(line) && line.trim() && line.trim().length<=40){
+      const g = guessMember(line);
+      if(g.id && (g.how!=="guess" || /^\s*~/.test(line) || nameTokens(line).length>=2)){ start(line.replace(/^[\s~]+/,"").trim()); return; }
+    }
+    if(!cur) start("");
+    cur.lines.push(line);
+  });
+  return blocks;
+}
+
+function buildPasteBlocks(text, gw){
+  const fixtures = gw.fixtures||[];
+  const out = [];
+  splitMessages(text, fixtures.length).forEach(b=>{
+    const scores = b.lines.map(parseScoreLine).filter(Boolean);
+    if(scores.length===0) return;               // chat, deadlines, "good luck lads"
+    const preds = {}; let problem = "";
+    const teamHits = scores.map(s=> s.homeText ? matchFixture(s.homeText, s.awayText, fixtures) : null);
+    if(scores.every((s,i)=>teamHits[i])){
+      // Every line names its teams → match by name, order doesn't matter
+      const seen = new Set();
+      scores.forEach((s,i)=>{
+        const {fx, swapped} = teamHits[i];
+        if(seen.has(fx.id)) problem = `${fx.home} v ${fx.away} appears twice`;
+        seen.add(fx.id);
+        preds[fx.id] = swapped ? {home:s.away, away:s.home} : {home:s.home, away:s.away};
+      });
+      const missing = fixtures.filter(f=>!seen.has(f.id));
+      if(missing.length && !problem) problem = `No score for ${missing.map(f=>f.home+" v "+f.away).join(", ")}`;
+    } else if(scores.length===fixtures.length){
+      // Plain list → same order as the fixtures
+      fixtures.forEach((fx,i)=> preds[fx.id] = {home:scores[i].home, away:scores[i].away});
+    } else {
+      problem = `Found ${scores.length} score${scores.length===1?"":"s"} but there are ${fixtures.length} fixtures`;
+    }
+    const g = guessMember(b.sender);
+    const chipNote = /double|triple|⚡|★|⭐/i.test(b.lines.join(" ")) ? "Mentions a chip (⚡/★) — set that by hand" : "";
+    out.push({sender:b.sender, key:senderKey(b.sender), memberId:g.id, how:g.how, preds, problem, chipNote, include:!problem});
+  });
+  return out;
+}
+
+function togglePastePanel(){ pasteState.open = !pasteState.open; pasteState.done=""; render(); }
+function onPasteInput(v){ pasteState.text = v; }
+async function pasteFromClipboard(){
+  try{ pasteState.text = await navigator.clipboard.readText(); readPaste(); }
+  catch(e){ alert("Couldn't read the clipboard — long-press the box and tap Paste instead."); }
+}
+function readPaste(){
+  const el = document.getElementById("pasteText"); if(el) pasteState.text = el.value;
+  pasteState.blocks = buildPasteBlocks(pasteState.text, getGW(gwNum));
+  pasteState.done = pasteState.blocks.length ? "" : "Couldn't find any scores in that — check you copied the message text.";
+  render();
+}
+function clearPaste(){ pasteState = {open:true, text:"", blocks:[], done:""}; render(); }
+function setPasteMember(i, id){ const b=pasteState.blocks[i]; b.memberId=id; b.how=id?"picked":""; render(); }
+function setPasteInclude(i, on){ pasteState.blocks[i].include = on; render(); }
+function applyPaste(){
+  if(!isEditor || getGW(gwNum).locked) return;
+  const use = pasteState.blocks.filter(b=>b.include && b.memberId && !b.problem);
+  if(!use.length) return;
+  const ids = use.map(b=>b.memberId);
+  const dupe = ids.find((id,i)=>ids.indexOf(id)!==i);
+  if(dupe){ alert(`${DATA.members.find(m=>m.id===dupe).name} is picked for two messages — fix one of the dropdowns first.`); return; }
+  DATA.aliases = {...(DATA.aliases||{})};
+  use.forEach(b=>{ if(b.key) DATA.aliases[b.key] = b.memberId; });
+  const names = use.map(b=>DATA.members.find(m=>m.id===b.memberId).name.trim());
+  pasteState = {open:true, text:"", blocks:[], done:`✓ Filled ${names.length} player${names.length===1?"":"s"}: ${names.join(", ")}. Check the grid, then tap Publish live.`};
+  updateGW(gwNum, g=>{
+    const predictions = {...g.predictions};
+    use.forEach(b=>{ predictions[b.memberId] = {...(predictions[b.memberId]||{}), ...b.preds}; });
+    return {...g, predictions};
+  });
+}
+
+function renderPastePanel(gw){
+  const members = sortedMembers();
+  const btn = (label, onclick, primary) => `<button class="btn" onclick="${onclick}" style="font-size:12px;padding:7px 12px;border-radius:999px;${primary?'background:var(--navy);color:#fff;':'background:transparent;border:1px solid var(--borderInput);color:#444;'}">${label}</button>`;
+  if(!pasteState.open){
+    return `<div style="margin-bottom:16px;">${btn("📥 Paste predictions from WhatsApp / iMessage","togglePastePanel()",true)}</div>`;
+  }
+  const hasPreds = id => { const p=gw.predictions[id]||{}; return Object.values(p).some(v=>v && v.home!=="" && v.away!==""); };
+  const ready = pasteState.blocks.filter(b=>b.include && b.memberId && !b.problem).length;
+  const blocksHtml = pasteState.blocks.map((b,i)=>{
+    const tag = b.how==="saved"||b.how==="exact" ? `<span style="color:#0A5C39;">✓ matched</span>`
+      : b.how==="guess" ? `<span style="color:#6B4E12;">best guess — check</span>`
+      : b.how==="picked" ? `<span style="color:#0A5C39;">✓ will remember</span>`
+      : `<span style="color:var(--red);">pick who this is</span>`;
+    const scoreList = (gw.fixtures||[]).map(fx=>{
+      const p = b.preds[fx.id];
+      return `<div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:#555;">${esc(fx.home)} v ${esc(fx.away)}</span><span class="disp" style="font-weight:600;">${p?esc(p.home)+" – "+esc(p.away):"<span style='color:var(--red);'>?</span>"}</span></div>`;
+    }).join("");
+    return `<div style="border:1px solid ${b.problem?'#F3B4B4':'var(--border)'};border-radius:8px;padding:10px 12px;background:${b.problem?'#FFF6F6':'#fff'};">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <input type="checkbox" ${b.include&&!b.problem?'checked':''} ${b.problem?'disabled':''} onchange="setPasteInclude(${i}, this.checked)" />
+        <span style="font-size:12px;color:#888;">${b.sender?`From <strong style="color:#333;">${esc(b.sender)}</strong>`:`Message ${i+1}`}</span>
+        <span style="font-size:11px;">${tag}</span>
+      </div>
+      <select onchange="setPasteMember(${i}, this.value)" style="width:100%;margin-bottom:8px;">
+        <option value="">— Which player is this? —</option>
+        ${members.map(m=>`<option value="${m.id}" ${m.id===b.memberId?'selected':''}>${esc(m.name)}</option>`).join("")}
+      </select>
+      ${b.memberId && hasPreds(b.memberId) && !b.problem ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">Already has predictions this week — these will replace them.</div>` : ``}
+      ${b.problem ? `<div style="font-size:12px;color:var(--red);font-weight:600;margin-bottom:6px;">⚠ ${esc(b.problem)} — fix the text above and tap Read again, or enter this one by hand.</div>` : ``}
+      ${b.chipNote ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">⚡ ${b.chipNote}</div>` : ``}
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:2px;">${scoreList}</div>
+    </div>`;
+  }).join("");
+  return `
+    <div class="card" style="padding:14px;margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="font-size:13px;text-transform:uppercase;color:#666;margin:0;">📥 Paste predictions</h3>
+        <button class="btn" onclick="togglePastePanel()" style="background:transparent;color:#999;font-size:16px;">✕</button>
+      </div>
+      <p style="font-size:12px;color:#888;margin:0 0 8px;">Copy one message, or select a bunch in WhatsApp and copy them all, then paste here. Plain lists (2-1, 1-1…) go in fixture order; lines with team names are matched by team.</p>
+      <textarea id="pasteText" oninput="onPasteInput(this.value)" placeholder="Paste here…" style="width:100%;height:120px;font-size:14px;border:1px solid var(--borderInput);border-radius:8px;padding:8px;font-family:Inter,sans-serif;">${esc(pasteState.text)}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+        ${btn("Read it","readPaste()",true)}
+        ${navigator.clipboard && navigator.clipboard.readText ? btn("Paste from clipboard","pasteFromClipboard()") : ""}
+        ${pasteState.text||pasteState.blocks.length ? btn("Clear","clearPaste()") : ""}
+      </div>
+      ${pasteState.done ? `<div style="font-size:12px;padding:8px 10px;border-radius:8px;background:${pasteState.done.startsWith('✓')?'#D9FFEF':'#FDF1DA'};color:${pasteState.done.startsWith('✓')?'#0A5C39':'#6B4E12'};margin-bottom:8px;">${esc(pasteState.done)}</div>` : ``}
+      ${pasteState.blocks.length ? `
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">${blocksHtml}</div>
+        <button class="btn addbtn" onclick="applyPaste()" ${ready?'':'disabled'} style="opacity:${ready?1:0.5};">Fill ${ready} player${ready===1?"":"s"} into the grid</button>
+      ` : ``}
+    </div>`;
+}
+
 // ---------- event wiring (since we render via innerHTML) ----------
 function wireEvents(){
   document.querySelectorAll('[data-actual]').forEach(el=>{
@@ -864,8 +1138,8 @@ function onAddFixture(){
 function onAddMember(){
   addMember(document.getElementById("newMemberName").value);
 }
-function changeGW(delta){ gwNum = Math.min(TOTAL_GAMEWEEKS, Math.max(1, gwNum+delta)); render(); }
-function jumpGW(v){ gwNum = +v; render(); }
+function changeGW(delta){ pasteState.blocks=[]; pasteState.done=""; gwNum = Math.min(TOTAL_GAMEWEEKS, Math.max(1, gwNum+delta)); render(); }
+function jumpGW(v){ pasteState.blocks=[]; pasteState.done=""; gwNum = +v; render(); }
 
 // ---------- boot ----------
 (async function(){
