@@ -945,7 +945,7 @@ function parseScoreLine(raw){
   if((m = line.match(/^(.*?[a-z].*?)\s+(\d{1,2})\s*(?:v|vs|v\.|-|–|—)\s*(.*?[a-z].*?)\s+(\d{1,2})\s*$/i)))
     return {home:m[2], away:m[4], homeText:m[1], awayText:m[3]};
   // "2-1", "2 - 1", "2–1", "2:1", optionally with team names either side
-  if((m = line.match(/(?:^|[^\d\/.])(\d{1,2})\s*[-–—:]\s*(\d{1,2})(?![\d\/.])/)) && +m[1]<=15 && +m[2]<=15 && !/\b(?:am|pm|ko|kick|kickoff|deadline)\b/i.test(line)){
+  if((m = line.match(/(?:^|[^\d\/.])(\d{1,2})\s*(?:[-–—:]|vs?\.?|x)\s*(\d{1,2})(?![\d\/.])/i)) && +m[1]<=15 && +m[2]<=15 && !/\b(?:am|pm|ko|kick|kickoff|deadline)\b/i.test(line)){
     m.index += m[0].length - m[0].replace(/^[^\d]/,"").length;
     m[0] = m[0].replace(/^[^\d]/,"");
     const before = line.slice(0, m.index).trim(), after = line.slice(m.index+m[0].length).trim();
