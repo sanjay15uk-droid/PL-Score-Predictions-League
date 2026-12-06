@@ -674,7 +674,7 @@ function renderGameweek(){
       </div>
     </div>
     <p style="font-size:12px;background:#FBE4E4;color:#7A1414;padding:8px 12px;border-radius:8px;margin-bottom:16px;">
-      <strong>Deadline:</strong> all predictions must be in no later than 1 minute before the first fixture of the gameweek kicks off. Any player who hasn't submitted by then is recorded as 0–0 for every fixture that week.
+      <strong>Deadline:</strong> all predictions must be in no later than 1 minute before the first fixture of the gameweek kicks off. Any player who hasn't submitted by then scores <strong>0 points for that gameweek</strong>. If only some scores are in, any missing fixture scores 0.
     </p>
 
     <div style="margin-bottom:24px;">
@@ -1091,7 +1091,7 @@ function reminderText(n){
     if(x.done===0) lines.push(`• ${name}`);
     else lines.push(`• ${name} — missing ${x.missing.map(f=>f.home+" v "+f.away).join(", ")}`);
   });
-  lines.push(``, `Get them in before 1 min to kick-off or it's 0–0 across the board! ⚽`);
+  lines.push(``, `Get them in before 1 min to kick-off — miss the deadline and it's 0 points for the week! ⚽`);
   return lines.join("\n");
 }
 async function copyReminder(){
