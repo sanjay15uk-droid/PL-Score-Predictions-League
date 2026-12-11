@@ -16560,6 +16560,82 @@
           "tripleFixtureId": "fx_byflpzx"
         }
       }
+    },
+    "15": {
+      "fixtures": [
+        {
+          "id": "fx_5jfbhq2",
+          "home": "Fulham",
+          "away": "Brentford",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_sv346b1",
+          "home": "Ipswich",
+          "away": "Newcastle",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_lxxp989",
+          "home": "Liverpool",
+          "away": "Leeds",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_d3kkmjb",
+          "home": "Man City",
+          "away": "Chelsea",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_o5ix01x",
+          "home": "Arsenal",
+          "away": "Bournemouth",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_rhzo4eo",
+          "home": "Brighton",
+          "away": "Everton",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_ogvjwng",
+          "home": "Sunderland",
+          "away": "Notts Forest",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_sj6vltx",
+          "home": "Coventry",
+          "away": "Aston Villa",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_n93ylap",
+          "home": "Crystal Palace",
+          "away": "Man Utd",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_igv93io",
+          "home": "Hull",
+          "away": "Spurs",
+          "actualHome": "",
+          "actualAway": ""
+        }
+      ],
+      "predictions": {},
+      "chips": {}
     }
   },
   "prize": {
