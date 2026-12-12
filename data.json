@@ -17686,7 +17686,12 @@
           }
         }
       },
-      "chips": {}
+      "chips": {
+        "m_02": {
+          "double": false,
+          "tripleFixtureId": "fx_o5ix01x"
+        }
+      }
     }
   },
   "prize": {
