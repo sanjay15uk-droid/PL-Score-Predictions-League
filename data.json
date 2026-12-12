@@ -16567,29 +16567,29 @@
           "id": "fx_5jfbhq2",
           "home": "Fulham",
           "away": "Brentford",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "2"
         },
         {
           "id": "fx_sv346b1",
           "home": "Ipswich",
           "away": "Newcastle",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "3"
         },
         {
           "id": "fx_lxxp989",
           "home": "Liverpool",
           "away": "Leeds",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "0"
         },
         {
           "id": "fx_d3kkmjb",
           "home": "Man City",
           "away": "Chelsea",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "3",
+          "actualAway": "3"
         },
         {
           "id": "fx_o5ix01x",
