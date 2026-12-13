@@ -463,6 +463,35 @@ function render(){
   if(predWrapNew && predScrollLeft !== null) predWrapNew.scrollLeft = predScrollLeft;
   window.scrollTo(0, pageScrollY);
 }
+// Results normally arrive automatically (GitHub runs the update every 15 mins,
+// though it can run late). This button asks for an update straight away.
+let resultsStatus = "";
+function setResultsStatus(t){ resultsStatus = t; const el = document.getElementById("resultsStatus"); if(el) el.textContent = t; }
+async function fetchResultsNow(){
+  const {owner, repo} = ghInfo();
+  const actionsUrl = `https://github.com/${owner}/${repo}/actions/workflows/pl-data.yml`;
+  let ok = false;
+  if(ghToken){
+    setResultsStatus("Asking GitHub…");
+    try{
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/workflows/pl-data.yml/dispatches`, {
+        method:"POST", headers:{ Authorization:`token ${ghToken}`, "Content-Type":"application/json" }, body: JSON.stringify({ref:"main"})
+      });
+      ok = r.status===204;
+    }catch(e){}
+  }
+  if(!ok){
+    setResultsStatus("Tap “Run workflow” on the GitHub page that just opened, then come back.");
+    window.open(actionsUrl, "_blank");
+    return;
+  }
+  setResultsStatus("Fetching results — about a minute…");
+  setTimeout(async ()=>{
+    await loadLatestForEditing();
+    setResultsStatus("✓ Up to date");
+    setTimeout(()=>setResultsStatus(""), 5000);
+  }, 75000);
+}
 function setTab(id){ activeTab=id; if(id==="pltable") loadPL(); render(); }
 
 // ---------- live Premier League table ----------
@@ -809,6 +838,10 @@ function renderGameweek(){
   `;
 
   if(gw.fixtures.length>0 && DATA.members.length>0){
+    if(isEditor) html += `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="btn" onclick="fetchResultsNow()" style="font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:transparent;border:1px solid var(--borderInput);color:#444;">🔄 Get latest results now</button>
+      <span id="resultsStatus" style="font-size:12px;color:#666;">${resultsStatus}</span>
+    </div>`;
     if(isEditor) html += renderOutstanding(gw);
     if(editable) html += renderPastePanel(gw);
     html += `

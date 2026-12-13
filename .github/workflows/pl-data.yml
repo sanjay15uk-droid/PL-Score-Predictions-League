@@ -2,7 +2,7 @@ name: Update PL table & results
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may run it a few minutes late)
+    - cron: "4,19,34,49 * * * *"   # every 15 mins, off the busy :00/:30 slots (GitHub can still run late)
   workflow_dispatch:          # "Run workflow" button for a manual refresh
 
 permissions:
