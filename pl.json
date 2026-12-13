@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T16:15:12.716Z",
+  "updated": "2026-12-13T19:02:50.225Z",
   "season": "2026/27",
   "matchday": 15,
   "table": [
@@ -103,6 +103,20 @@
     },
     {
       "pos": 8,
+      "team": "Aston Villa",
+      "crest": "https://crests.football-data.org/58.png",
+      "p": 15,
+      "w": 5,
+      "d": 7,
+      "l": 3,
+      "gf": 27,
+      "ga": 23,
+      "gd": 4,
+      "pts": 22,
+      "form": ""
+    },
+    {
+      "pos": 9,
       "team": "Newcastle",
       "crest": "https://crests.football-data.org/67.png",
       "p": 15,
@@ -116,7 +130,7 @@
       "form": ""
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Bournemouth",
       "crest": "https://crests.football-data.org/bournemouth.png",
       "p": 15,
@@ -130,7 +144,7 @@
       "form": ""
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Hull City",
       "crest": "https://crests.football-data.org/322.png",
       "p": 14,
@@ -144,7 +158,7 @@
       "form": ""
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "Tottenham",
       "crest": "https://crests.football-data.org/73.png",
       "p": 14,
@@ -155,20 +169,6 @@
       "ga": 13,
       "gd": 3,
       "pts": 20,
-      "form": ""
-    },
-    {
-      "pos": 12,
-      "team": "Aston Villa",
-      "crest": "https://crests.football-data.org/58.png",
-      "p": 14,
-      "w": 4,
-      "d": 7,
-      "l": 3,
-      "gf": 21,
-      "ga": 23,
-      "gd": -2,
-      "pts": 19,
       "form": ""
     },
     {
@@ -203,13 +203,13 @@
       "pos": 15,
       "team": "Coventry City",
       "crest": "https://crests.football-data.org/1076.png",
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 0,
-      "l": 9,
+      "l": 10,
       "gf": 16,
-      "ga": 27,
-      "gd": -11,
+      "ga": 33,
+      "gd": -17,
       "pts": 15,
       "form": ""
     },
@@ -243,6 +243,20 @@
     },
     {
       "pos": 18,
+      "team": "Man United",
+      "crest": "https://crests.football-data.org/66.png",
+      "p": 15,
+      "w": 2,
+      "d": 6,
+      "l": 7,
+      "gf": 18,
+      "ga": 30,
+      "gd": -12,
+      "pts": 12,
+      "form": ""
+    },
+    {
+      "pos": 19,
       "team": "Ipswich",
       "crest": "https://crests.football-data.org/349.png",
       "p": 15,
@@ -256,31 +270,17 @@
       "form": ""
     },
     {
-      "pos": 19,
-      "team": "Man United",
-      "crest": "https://crests.football-data.org/66.png",
-      "p": 14,
-      "w": 2,
-      "d": 5,
-      "l": 7,
-      "gf": 18,
-      "ga": 30,
-      "gd": -12,
-      "pts": 11,
-      "form": ""
-    },
-    {
       "pos": 20,
       "team": "Crystal Palace",
       "crest": "https://crests.football-data.org/354.png",
-      "p": 14,
+      "p": 15,
       "w": 2,
-      "d": 2,
+      "d": 3,
       "l": 10,
       "gf": 18,
       "ga": 35,
       "gd": -17,
-      "pts": 8,
+      "pts": 9,
       "form": ""
     }
   ],
