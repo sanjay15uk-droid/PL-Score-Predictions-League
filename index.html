@@ -85,7 +85,7 @@
         <h1 style="font-size:28px;font-weight:600;margin:2px 0 0;">Premier League Predictor</h1>
       </div>
     </div>
-    <p style="margin:8px 0 0;color:#8CA0B3;font-size:14px;">£2 / week · £76 season · 3pts exact score · 1pt correct result</p>
+    <p style="margin:8px 0 0;color:#8CA0B3;font-size:14px;">£2 / gameweek · £76 season · 3pts exact score · 1pt correct result</p>
     <div style="margin:10px 0 0;">
       <span id="lockPill" class="pill" onclick="onLockPillClick()">View only · tap to unlock editing</span>
     </div>
@@ -896,7 +896,7 @@ function renderPayments(){
   const target = members.length * entryFee;
   const totalPaid = members.reduce((sum,m)=> sum + getPayment(m.id), 0);
   const weeksSoFar = DATA.currentGameweek || Object.keys(DATA.gameweeks).length || 0;
-  const expectedSoFar = weeksSoFar * 2; // £2 per week, per the league rules
+  const expectedSoFar = weeksSoFar * 2; // £2 per gameweek (38 × £2 = £76 season)
   return `
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
       <h2 style="font-size:20px;font-weight:600;margin:0;">Payments</h2>
@@ -904,7 +904,7 @@ function renderPayments(){
     </div>
     <p style="font-size:12px;color:#888;margin-bottom:12px;">
       ${isEditor ? "Tap any amount to update how much that player has paid so far." : "View only — running total of what everyone has paid in so far."}
-      ${expectedSoFar>0 ? ` Expected by now: £${expectedSoFar} (£2 × ${weeksSoFar} weeks).` : ``}
+      ${expectedSoFar>0 ? ` Expected by now: £${expectedSoFar} (£2 × ${weeksSoFar} gameweek${weeksSoFar===1?'':'s'}).` : ``}
     </p>
     ${members.length===0 ? `<div class="empty">No members yet.</div>` : `
     <div class="card">
