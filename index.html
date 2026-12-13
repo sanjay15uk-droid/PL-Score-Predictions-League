@@ -180,8 +180,35 @@ function setPayment(memberId, value){
   if(!isEditor) return;
   const num = value===""?0:Number(value);
   DATA.payments = {...(DATA.payments||{}), [memberId]: num};
+  payEditId = null;
   render();
 }
+// Add to a player's running total instead of retyping it
+let payEditId = null;     // player whose total is being corrected directly
+let lastPayAdd = null;    // {id, amount} — for the "Undo" link
+function addPayment(memberId){
+  if(!isEditor) return;
+  const el = document.querySelector(`[data-payadd="${memberId}"]`);
+  const amount = el ? Number(el.value) : 0;
+  if(!amount || isNaN(amount)) { if(el) el.focus(); return; }
+  DATA.payments = {...(DATA.payments||{}), [memberId]: Math.round((getPayment(memberId) + amount)*100)/100};
+  lastPayAdd = {id:memberId, amount};
+  render();
+}
+function quickPay(memberId, amount){
+  if(!isEditor) return;
+  DATA.payments = {...(DATA.payments||{}), [memberId]: getPayment(memberId) + amount};
+  lastPayAdd = {id:memberId, amount};
+  render();
+}
+function undoPayAdd(){
+  if(!isEditor || !lastPayAdd) return;
+  const {id, amount} = lastPayAdd;
+  DATA.payments = {...(DATA.payments||{}), [id]: Math.round((getPayment(id) - amount)*100)/100};
+  lastPayAdd = null;
+  render();
+}
+function togglePayEdit(memberId){ payEditId = payEditId===memberId ? null : memberId; lastPayAdd = null; render(); }
 function getPayment(memberId){
   return (DATA.payments && DATA.payments[memberId]) || 0;
 }
@@ -903,7 +930,7 @@ function renderPayments(){
       <span style="font-size:12px;color:#888;">£${entryFee} per player this season</span>
     </div>
     <p style="font-size:12px;color:#888;margin-bottom:12px;">
-      ${isEditor ? "Tap any amount to update how much that player has paid so far." : "View only — running total of what everyone has paid in so far."}
+      ${isEditor ? "Type what someone's just paid and tap Add — it goes on top of their total. Tap a total to correct it." : "View only — running total of what everyone has paid in so far."}
       ${expectedSoFar>0 ? ` Expected by now: £${expectedSoFar} (£2 × ${weeksSoFar} gameweek${weeksSoFar===1?'':'s'}).` : ``}
     </p>
     ${members.length===0 ? `<div class="empty">No members yet.</div>` : `
@@ -913,17 +940,26 @@ function renderPayments(){
           const paid = getPayment(m.id);
           const owing = expectedSoFar - paid;
           return `
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;${i>0?'border-top:1px solid var(--border);':''}background:${i%2===0?'#fff':'var(--zebra)'};">
-            <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:8px;padding:10px 14px;${i>0?'border-top:1px solid var(--border);':''}background:${i%2===0?'#fff':'var(--zebra)'};">
+            <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
               <span style="font-size:14px;font-weight:500;">${esc(m.name)}</span>
               ${owing>0 ? `<span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#FBE4E4;color:var(--red);">owes £${owing}</span>` : expectedSoFar>0 ? `<span style="font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#D9FFEF;color:#0A5C39;">up to date</span>` : ``}
             </div>
-            ${isEditor ? `
-              <div style="display:flex;align-items:center;gap:2px;">
-                <span class="disp" style="font-size:14px;font-weight:600;color:var(--navyMid);">£</span>
+            ${isEditor ? (payEditId===m.id ? `
+              <div style="display:flex;align-items:center;gap:4px;">
+                <span style="font-size:11px;color:#888;">Total £</span>
                 <input type="number" min="0" data-payment="${m.id}" value="${paid}" class="disp" style="width:70px;text-align:right;font-size:14px;font-weight:600;color:var(--navyMid);border:1px solid var(--borderInput);border-radius:6px;padding:3px 6px;" />
+                <button class="btn" onclick="togglePayEdit('${m.id}')" style="font-size:11px;padding:5px 9px;border-radius:999px;background:var(--navy);color:#fff;">Done</button>
               </div>
             ` : `
+              <span class="disp" onclick="togglePayEdit('${m.id}')" title="Tap to correct the total" style="font-size:16px;font-weight:600;color:var(--navyMid);cursor:pointer;border-bottom:1px dashed var(--borderInput);">£${paid}</span>
+              <div style="flex-basis:100%;display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+                ${lastPayAdd && lastPayAdd.id===m.id ? `<span style="font-size:11px;color:#0A5C39;font-weight:600;margin-right:auto;">+£${lastPayAdd.amount} added ✓ <a href="javascript:void(0)" onclick="undoPayAdd()" style="color:#888;font-weight:400;">undo</a></span>` : ``}
+                <button class="btn" onclick="quickPay('${m.id}', 2)" style="font-size:11px;padding:5px 8px;border-radius:999px;background:transparent;border:1px solid var(--borderInput);color:#444;">+£2</button>
+                <input type="number" inputmode="decimal" placeholder="+£" data-payadd="${m.id}" onkeydown="if(event.key==='Enter') addPayment('${m.id}')" style="width:64px;text-align:right;font-size:14px;border:1px solid var(--borderInput);border-radius:6px;padding:4px 6px;" />
+                <button class="btn" onclick="addPayment('${m.id}')" style="font-size:11px;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--navy);">Add</button>
+              </div>
+            `) : `
               <span class="disp" style="font-size:14px;font-weight:600;color:var(--navyMid);">£${paid}</span>
             `}
           </div>`;
