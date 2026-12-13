@@ -815,8 +815,10 @@ function renderGameweek(){
     <div style="margin-bottom:24px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
         <h3 style="font-size:13px;text-transform:uppercase;color:#666;margin:0;">Fixtures &amp; actual scores</h3>
+        ${gw.fixtures.length>0 && isEditor ? `<button class="btn" onclick="fetchResultsNow()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--navy);">🔄 Get latest results</button>` : ``}
         ${gw.fixtures.length>0 ? `<button id="copyFixturesBtn" class="btn" onclick="copyFixturesSummary()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;gap:5px;">📋 Copy Fixtures for WhatsApp</button>` : ``}
       </div>
+      ${isEditor ? `<div id="resultsStatus" style="font-size:12px;color:#666;margin:-2px 0 8px;">${resultsStatus}</div>` : ``}
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
         ${gw.fixtures.length===0 ? `<div class="empty">No fixtures added for this gameweek yet.</div>` : gw.fixtures.map(fx=>`
           <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;">
@@ -838,10 +840,6 @@ function renderGameweek(){
   `;
 
   if(gw.fixtures.length>0 && DATA.members.length>0){
-    if(isEditor) html += `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-      <button class="btn" onclick="fetchResultsNow()" style="font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;background:transparent;border:1px solid var(--borderInput);color:#444;">🔄 Get latest results now</button>
-      <span id="resultsStatus" style="font-size:12px;color:#666;">${resultsStatus}</span>
-    </div>`;
     if(isEditor) html += renderOutstanding(gw);
     if(editable) html += renderPastePanel(gw);
     html += `
