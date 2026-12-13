@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T19:02:50.225Z",
+  "updated": "2026-12-13T20:59:39.139Z",
   "season": "2026/27",
   "matchday": 15,
   "table": [
@@ -243,20 +243,6 @@
     },
     {
       "pos": 18,
-      "team": "Man United",
-      "crest": "https://crests.football-data.org/66.png",
-      "p": 15,
-      "w": 2,
-      "d": 6,
-      "l": 7,
-      "gf": 18,
-      "ga": 30,
-      "gd": -12,
-      "pts": 12,
-      "form": ""
-    },
-    {
-      "pos": 19,
       "team": "Ipswich",
       "crest": "https://crests.football-data.org/349.png",
       "p": 15,
@@ -270,19 +256,41 @@
       "form": ""
     },
     {
+      "pos": 19,
+      "team": "Man United",
+      "crest": "https://crests.football-data.org/66.png",
+      "p": 15,
+      "w": 2,
+      "d": 5,
+      "l": 8,
+      "gf": 19,
+      "ga": 32,
+      "gd": -13,
+      "pts": 11,
+      "form": ""
+    },
+    {
       "pos": 20,
       "team": "Crystal Palace",
       "crest": "https://crests.football-data.org/354.png",
       "p": 15,
-      "w": 2,
-      "d": 3,
+      "w": 3,
+      "d": 2,
       "l": 10,
-      "gf": 18,
-      "ga": 35,
-      "gd": -17,
-      "pts": 9,
+      "gf": 20,
+      "ga": 36,
+      "gd": -16,
+      "pts": 11,
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Crystal Palace",
+      "away": "Man United",
+      "hs": 2,
+      "as": 1,
+      "status": "IN_PLAY"
+    }
+  ]
 }
