@@ -52,6 +52,7 @@
   .addbtn{background:var(--gold);color:var(--navy);font-weight:700;border-radius:8px;padding:7px 14px;font-size:13px;display:inline-flex;align-items:center;gap:5px;}
   select{border:1px solid var(--borderInput);border-radius:8px;padding:6px 10px;font-size:14px;}
   .sticky-col{position:sticky;left:0;z-index:1;}
+  @media (max-width:480px){ .pl-wdl{display:none;} }
 </style>
 </head>
 <body>
@@ -415,6 +416,7 @@ function render(){
   const tabs = [
     {id:"standings", label:"Standings"},
     {id:"gameweek", label:"Gameweek"},
+    {id:"pltable", label:"PL Table"},
     {id:"payments", label:"Payments"},
   ];
   if(isEditor) tabs.push({id:"members", label:"Members"});
@@ -425,6 +427,7 @@ function render(){
   const content = document.getElementById("content");
   if(activeTab==="standings") content.innerHTML = renderStandings();
   else if(activeTab==="gameweek") content.innerHTML = renderGameweek();
+  else if(activeTab==="pltable") content.innerHTML = renderPLTable();
   else if(activeTab==="payments") content.innerHTML = renderPayments();
   else if(activeTab==="members" && isEditor) content.innerHTML = renderMembers();
   wireEvents();
@@ -433,7 +436,83 @@ function render(){
   if(predWrapNew && predScrollLeft !== null) predWrapNew.scrollLeft = predScrollLeft;
   window.scrollTo(0, pageScrollY);
 }
-function setTab(id){ activeTab=id; render(); }
+function setTab(id){ activeTab=id; if(id==="pltable") loadPL(); render(); }
+
+// ---------- live Premier League table ----------
+// pl.json is written every 30 mins by .github/workflows/pl-data.yml
+let PL = null, plState = "loading";
+async function loadPL(){
+  try{
+    const r = await fetch('./pl.json?t=' + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    PL = await r.json(); plState = "ok";
+  }catch(e){ if(!PL) plState = "missing"; }
+  if(activeTab==="pltable") render();
+}
+function plAgo(iso){
+  const mins = Math.round((Date.now() - new Date(iso).getTime())/60000);
+  if(mins < 1) return "just now";
+  if(mins < 60) return `${mins} min${mins===1?"":"s"} ago`;
+  const h = Math.round(mins/60);
+  if(h < 48) return `${h} hour${h===1?"":"s"} ago`;
+  return new Date(iso).toLocaleDateString("en-GB", {day:"numeric", month:"short"});
+}
+function renderPLTable(){
+  if(plState==="loading") return `<div class="empty">Loading the Premier League table…</div>`;
+  if(plState==="missing" || !PL || !PL.table) return `<div class="empty">The live table isn't set up yet — it'll appear here once the automatic update has run.</div>`;
+  const zone = pos => pos<=4 ? "var(--green)" : pos===5 ? "var(--ice)" : pos>=18 ? "var(--red)" : "transparent";
+  const formDots = f => (f||"").split(",").filter(Boolean).slice(-5).map(r=>{
+    const c = r==="W" ? "var(--green)" : r==="L" ? "var(--red)" : "var(--silver)";
+    return `<span title="${r}" style="display:inline-block;width:16px;height:16px;line-height:16px;border-radius:50%;background:${c};color:#fff;font-size:9px;font-weight:700;text-align:center;margin-left:2px;">${r}</span>`;
+  }).join("");
+  const live = (PL.live||[]).length ? `
+    <div class="card" style="padding:10px 14px;margin-bottom:12px;">
+      <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">● Live now</div>
+      ${PL.live.map(m=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0;"><span>${esc(m.home)} v ${esc(m.away)}</span><span class="disp" style="font-weight:600;">${m.hs??0} – ${m.as??0}${m.status==="PAUSED"?" <span style='color:#888;font-weight:400;font-size:11px;'>HT</span>":""}</span></div>`).join("")}
+    </div>` : ``;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+      <h2 style="font-size:20px;font-weight:600;margin:0;">Premier League ${esc(PL.season||"")}</h2>
+      <span style="font-size:12px;color:#888;">Updated ${plAgo(PL.updated)}</span>
+    </div>
+    ${live}
+    <div class="card" style="overflow-x:auto;">
+      <table style="font-size:13px;">
+        <thead><tr style="background:var(--navyMid);color:#fff;font-family:'Oswald',sans-serif;">
+          <th style="text-align:left;padding:9px 8px 9px 12px;width:28px;">#</th>
+          <th style="text-align:left;padding:9px 8px;">Team</th>
+          <th style="text-align:right;padding:9px 6px;">P</th>
+          <th class="pl-wdl" style="text-align:right;padding:9px 6px;">W</th>
+          <th class="pl-wdl" style="text-align:right;padding:9px 6px;">D</th>
+          <th class="pl-wdl" style="text-align:right;padding:9px 6px;">L</th>
+          <th style="text-align:right;padding:9px 6px;">GD</th>
+          <th style="text-align:right;padding:9px 12px 9px 6px;">Pts</th>
+          <th style="text-align:right;padding:9px 12px 9px 4px;">Form</th>
+        </tr></thead>
+        <tbody>
+          ${PL.table.map((t,i)=>`
+          <tr style="background:${i%2===0?'#fff':'var(--zebra)'};">
+            <td style="padding:8px 8px 8px 9px;border-left:3px solid ${zone(t.pos)};color:#888;">${t.pos}</td>
+            <td style="padding:8px;white-space:nowrap;font-weight:500;">
+              ${t.crest?`<img src="${esc(t.crest)}" alt="" loading="lazy" style="width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:6px;" onerror="this.remove()">`:``}${esc(t.team)}
+            </td>
+            <td style="padding:8px 6px;text-align:right;color:#666;">${t.p}</td>
+            <td class="pl-wdl" style="padding:8px 6px;text-align:right;color:#666;">${t.w}</td>
+            <td class="pl-wdl" style="padding:8px 6px;text-align:right;color:#666;">${t.d}</td>
+            <td class="pl-wdl" style="padding:8px 6px;text-align:right;color:#666;">${t.l}</td>
+            <td style="padding:8px 6px;text-align:right;color:#666;">${t.gd>0?"+":""}${t.gd}</td>
+            <td style="padding:8px 12px 8px 6px;text-align:right;font-weight:700;" class="disp">${t.pts}</td>
+            <td style="padding:8px 12px 8px 4px;text-align:right;white-space:nowrap;">${formDots(t.form)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#888;margin-top:8px;">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;"></span> Champions League</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--ice);border-radius:2px;"></span> Europa League</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px;"></span> Relegation</span>
+    </div>`;
+}
 
 function computeStandings(){
   return DATA.members.map(m=>{
@@ -1270,6 +1349,7 @@ function jumpGW(v){ pasteState.blocks=[]; pasteState.done=""; gwNum = +v; render
 // ---------- boot ----------
 (async function(){
   await loadData();
+  loadPL();
   // Land on whichever gameweek has been explicitly marked "current" —
   // falls back to the highest gameweek with fixtures for older data that
   // doesn't have this set yet, or GW1 if nothing exists at all.
@@ -1295,6 +1375,7 @@ async function refreshIfViewer(){
     const res = await fetch('./data.json?t=' + Date.now());
     DATA = await res.json();
     BASE = clone(DATA);
+    if(activeTab==="pltable") await loadPL();
     render();
   }catch(e){
     // ignore transient failures, next check will retry

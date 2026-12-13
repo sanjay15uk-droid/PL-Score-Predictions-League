@@ -1,0 +1,40 @@
+name: Update PL table & results
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:          # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pl-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch table and fill results
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+        run: |
+          git config user.name "PL data bot"
+          git config user.email "actions@users.noreply.github.com"
+          # Retry if the site was published while we were running
+          for attempt in 1 2 3; do
+            node scripts/update-pl.mjs
+            git add pl.json data.json
+            if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+            git commit -m "Auto: PL table / results"
+            if git push; then exit 0; fi
+            echo "Push rejected, re-syncing and trying again"
+            git reset --hard HEAD~1
+            git pull --rebase origin main
+          done
+          exit 1
