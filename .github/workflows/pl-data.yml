@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "5,20,35,50 * * * *"   # every 15 mins, off the busy :00/:30 slots (GitHub can still run late)
   workflow_dispatch:          # "Run workflow" button for a manual refresh
+  push:                       # also runs every time the site publishes data.json
+    branches: [main]
+    paths: [data.json]
 
 permissions:
   contents: write
