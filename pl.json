@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T05:30:49.916Z",
+  "updated": "2026-12-14T21:38:05.415Z",
   "season": "2026/27",
   "matchday": 15,
   "table": [
@@ -75,6 +75,20 @@
     },
     {
       "pos": 6,
+      "team": "Hull City",
+      "crest": "https://crests.football-data.org/322.png",
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14,
+      "gd": 7,
+      "pts": 24,
+      "form": ""
+    },
+    {
+      "pos": 7,
       "team": "Leeds",
       "crest": "https://crests.football-data.org/341.png",
       "p": 15,
@@ -88,7 +102,7 @@
       "form": ""
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Chelsea",
       "crest": "https://crests.football-data.org/61.png",
       "p": 15,
@@ -102,7 +116,7 @@
       "form": ""
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Aston Villa",
       "crest": "https://crests.football-data.org/58.png",
       "p": 15,
@@ -116,7 +130,7 @@
       "form": ""
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Newcastle",
       "crest": "https://crests.football-data.org/67.png",
       "p": 15,
@@ -130,7 +144,7 @@
       "form": ""
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Bournemouth",
       "crest": "https://crests.football-data.org/bournemouth.png",
       "p": 15,
@@ -144,30 +158,16 @@
       "form": ""
     },
     {
-      "pos": 11,
-      "team": "Hull City",
-      "crest": "https://crests.football-data.org/322.png",
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14,
-      "gd": 5,
-      "pts": 21,
-      "form": ""
-    },
-    {
       "pos": 12,
       "team": "Tottenham",
       "crest": "https://crests.football-data.org/73.png",
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13,
-      "gd": 3,
+      "ga": 15,
+      "gd": 1,
       "pts": 20,
       "form": ""
     },
@@ -284,5 +284,13 @@
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Hull City",
+      "away": "Tottenham",
+      "hs": 2,
+      "as": 0,
+      "status": "IN_PLAY"
+    }
+  ]
 }
