@@ -17734,6 +17734,82 @@
           "tripleFixtureId": "fx_o5ix01x"
         }
       }
+    },
+    "16": {
+      "fixtures": [
+        {
+          "id": "fx_tx6lul5",
+          "home": "Brentford",
+          "away": "Newcastle",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_9p8rii2",
+          "home": "Bournemouth",
+          "away": "Coventry",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_xp2yf8x",
+          "home": "Leeds",
+          "away": "Fulham",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_g5ypz7z",
+          "home": "Man City",
+          "away": "Hull",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_ef2stpz",
+          "home": "Liverpool",
+          "away": "Spurs",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_ftdcvpg",
+          "home": "Brighton",
+          "away": "Ipswich",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_exrdpdi",
+          "home": "Nott’m Forest",
+          "away": "Everton",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_3aqjjsf",
+          "home": "Sunderland",
+          "away": "Crystal Palace",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_l0j3rcu",
+          "home": "Arsenal",
+          "away": "Man Utd",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_oj5sc08",
+          "home": "Chelsea",
+          "away": "Aston Villa",
+          "actualHome": "",
+          "actualAway": ""
+        }
+      ],
+      "predictions": {},
+      "chips": {}
     }
   },
   "prize": {
@@ -17770,6 +17846,6 @@
     "m_15": 10,
     "m_18": 76
   },
-  "currentGameweek": 15,
+  "currentGameweek": 16,
   "aliases": {}
 }
