@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T21:38:05.415Z",
+  "updated": "2026-12-15T01:23:18.611Z",
   "season": "2026/27",
   "matchday": 15,
   "table": [
@@ -284,13 +284,5 @@
       "form": ""
     }
   ],
-  "live": [
-    {
-      "home": "Hull City",
-      "away": "Tottenham",
-      "hs": 2,
-      "as": 0,
-      "status": "IN_PLAY"
-    }
-  ]
+  "live": []
 }
