@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T18:54:57.624Z",
+  "updated": "2026-12-19T20:46:51.521Z",
   "season": "2026/27",
   "matchday": 16,
   "table": [
@@ -33,6 +33,20 @@
     },
     {
       "pos": 3,
+      "team": "Liverpool",
+      "crest": "https://crests.football-data.org/64.png",
+      "p": 16,
+      "w": 8,
+      "d": 5,
+      "l": 3,
+      "gf": 23,
+      "ga": 16,
+      "gd": 7,
+      "pts": 29,
+      "form": ""
+    },
+    {
+      "pos": 4,
       "team": "Brighton",
       "crest": "https://crests.football-data.org/397.png",
       "p": 15,
@@ -46,7 +60,7 @@
       "form": ""
     },
     {
-      "pos": 4,
+      "pos": 5,
       "team": "Leeds",
       "crest": "https://crests.football-data.org/341.png",
       "p": 16,
@@ -56,20 +70,6 @@
       "gf": 22,
       "ga": 12,
       "gd": 10,
-      "pts": 27,
-      "form": ""
-    },
-    {
-      "pos": 5,
-      "team": "Liverpool",
-      "crest": "https://crests.football-data.org/64.png",
-      "p": 16,
-      "w": 7,
-      "d": 6,
-      "l": 3,
-      "gf": 22,
-      "ga": 16,
-      "gd": 6,
       "pts": 27,
       "form": ""
     },
@@ -163,12 +163,12 @@
       "crest": "https://crests.football-data.org/73.png",
       "p": 16,
       "w": 5,
-      "d": 6,
-      "l": 5,
+      "d": 5,
+      "l": 6,
       "gf": 17,
-      "ga": 16,
-      "gd": 1,
-      "pts": 21,
+      "ga": 17,
+      "gd": 0,
+      "pts": 20,
       "form": ""
     },
     {
