@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T14:34:34.647Z",
+  "updated": "2026-12-19T14:44:25.480Z",
   "season": "2026/27",
   "matchday": 16,
   "table": [
@@ -63,18 +63,32 @@
       "pos": 5,
       "team": "Brentford",
       "crest": "https://crests.football-data.org/402.png",
-      "p": 15,
+      "p": 16,
       "w": 6,
       "d": 7,
-      "l": 2,
-      "gf": 28,
-      "ga": 13,
-      "gd": 15,
+      "l": 3,
+      "gf": 29,
+      "ga": 17,
+      "gd": 12,
       "pts": 25,
       "form": ""
     },
     {
       "pos": 6,
+      "team": "Newcastle",
+      "crest": "https://crests.football-data.org/67.png",
+      "p": 16,
+      "w": 7,
+      "d": 4,
+      "l": 5,
+      "gf": 25,
+      "ga": 21,
+      "gd": 4,
+      "pts": 25,
+      "form": ""
+    },
+    {
+      "pos": 7,
       "team": "Hull City",
       "crest": "https://crests.football-data.org/322.png",
       "p": 15,
@@ -88,7 +102,7 @@
       "form": ""
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Leeds",
       "crest": "https://crests.football-data.org/341.png",
       "p": 15,
@@ -102,7 +116,7 @@
       "form": ""
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Chelsea",
       "crest": "https://crests.football-data.org/61.png",
       "p": 15,
@@ -116,7 +130,7 @@
       "form": ""
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Aston Villa",
       "crest": "https://crests.football-data.org/58.png",
       "p": 15,
@@ -126,20 +140,6 @@
       "gf": 27,
       "ga": 23,
       "gd": 4,
-      "pts": 22,
-      "form": ""
-    },
-    {
-      "pos": 10,
-      "team": "Newcastle",
-      "crest": "https://crests.football-data.org/67.png",
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20,
-      "gd": 1,
       "pts": 22,
       "form": ""
     },
