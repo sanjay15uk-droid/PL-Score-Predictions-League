@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:12:31.258Z",
+  "updated": "2026-12-20T18:29:25.625Z",
   "season": "2026/27",
   "matchday": 16,
   "table": [
@@ -7,14 +7,14 @@
       "pos": 1,
       "team": "Arsenal",
       "crest": "https://crests.football-data.org/57.png",
-      "p": 15,
-      "w": 10,
+      "p": 16,
+      "w": 11,
       "d": 4,
       "l": 1,
-      "gf": 25,
-      "ga": 12,
-      "gd": 13,
-      "pts": 34,
+      "gf": 28,
+      "ga": 14,
+      "gd": 14,
+      "pts": 37,
       "form": ""
     },
     {
@@ -273,16 +273,24 @@
       "pos": 20,
       "team": "Man United",
       "crest": "https://crests.football-data.org/66.png",
-      "p": 15,
+      "p": 16,
       "w": 2,
       "d": 5,
-      "l": 8,
-      "gf": 19,
-      "ga": 32,
-      "gd": -13,
+      "l": 9,
+      "gf": 21,
+      "ga": 35,
+      "gd": -14,
       "pts": 11,
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Arsenal",
+      "away": "Man United",
+      "hs": 3,
+      "as": 2,
+      "status": "IN_PLAY"
+    }
+  ]
 }
