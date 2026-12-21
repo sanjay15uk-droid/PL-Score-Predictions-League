@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T20:10:46.401Z",
+  "updated": "2026-12-21T22:01:59.944Z",
   "season": "2026/27",
   "matchday": 16,
   "table": [
@@ -89,6 +89,20 @@
     },
     {
       "pos": 7,
+      "team": "Aston Villa",
+      "crest": "https://crests.football-data.org/58.png",
+      "p": 16,
+      "w": 6,
+      "d": 7,
+      "l": 3,
+      "gf": 29,
+      "ga": 23,
+      "gd": 6,
+      "pts": 25,
+      "form": ""
+    },
+    {
+      "pos": 8,
       "team": "Newcastle",
       "crest": "https://crests.football-data.org/67.png",
       "p": 16,
@@ -102,7 +116,7 @@
       "form": ""
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Hull City",
       "crest": "https://crests.football-data.org/322.png",
       "p": 16,
@@ -116,21 +130,21 @@
       "form": ""
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Chelsea",
       "crest": "https://crests.football-data.org/61.png",
-      "p": 15,
+      "p": 16,
       "w": 7,
       "d": 2,
-      "l": 6,
+      "l": 7,
       "gf": 30,
-      "ga": 27,
-      "gd": 3,
+      "ga": 29,
+      "gd": 1,
       "pts": 23,
       "form": ""
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Bournemouth",
       "crest": "https://crests.football-data.org/bournemouth.png",
       "p": 16,
@@ -141,20 +155,6 @@
       "ga": 22,
       "gd": 0,
       "pts": 23,
-      "form": ""
-    },
-    {
-      "pos": 11,
-      "team": "Aston Villa",
-      "crest": "https://crests.football-data.org/58.png",
-      "p": 15,
-      "w": 5,
-      "d": 7,
-      "l": 3,
-      "gf": 27,
-      "ga": 23,
-      "gd": 4,
-      "pts": 22,
       "form": ""
     },
     {
@@ -284,5 +284,13 @@
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "hs": 0,
+      "as": 2,
+      "status": "IN_PLAY"
+    }
+  ]
 }
