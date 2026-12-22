@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T22:01:59.944Z",
+  "updated": "2026-12-22T01:50:31.411Z",
   "season": "2026/27",
   "matchday": 16,
   "table": [
@@ -284,13 +284,5 @@
       "form": ""
     }
   ],
-  "live": [
-    {
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "hs": 0,
-      "as": 2,
-      "status": "IN_PLAY"
-    }
-  ]
+  "live": []
 }
