@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:10:19.953Z",
+  "updated": "2026-12-26T12:38:23.634Z",
   "season": "2026/27",
   "matchday": 17,
   "table": [
@@ -63,18 +63,32 @@
       "pos": 5,
       "team": "Leeds",
       "crest": "https://crests.football-data.org/341.png",
-      "p": 16,
+      "p": 17,
       "w": 7,
-      "d": 6,
+      "d": 7,
       "l": 3,
       "gf": 22,
       "ga": 12,
       "gd": 10,
-      "pts": 27,
+      "pts": 28,
       "form": ""
     },
     {
       "pos": 6,
+      "team": "Aston Villa",
+      "crest": "https://crests.football-data.org/58.png",
+      "p": 17,
+      "w": 6,
+      "d": 8,
+      "l": 3,
+      "gf": 29,
+      "ga": 23,
+      "gd": 6,
+      "pts": 26,
+      "form": ""
+    },
+    {
+      "pos": 7,
       "team": "Brentford",
       "crest": "https://crests.football-data.org/402.png",
       "p": 16,
@@ -84,20 +98,6 @@
       "gf": 29,
       "ga": 17,
       "gd": 12,
-      "pts": 25,
-      "form": ""
-    },
-    {
-      "pos": 7,
-      "team": "Aston Villa",
-      "crest": "https://crests.football-data.org/58.png",
-      "p": 16,
-      "w": 6,
-      "d": 7,
-      "l": 3,
-      "gf": 29,
-      "ga": 23,
-      "gd": 6,
       "pts": 25,
       "form": ""
     },
@@ -284,5 +284,13 @@
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Aston Villa",
+      "away": "Leeds",
+      "hs": 0,
+      "as": 0,
+      "status": "IN_PLAY"
+    }
+  ]
 }
