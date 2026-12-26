@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T17:51:46.869Z",
+  "updated": "2026-12-26T18:29:34.967Z",
   "season": "2026/27",
   "matchday": 17,
   "table": [
@@ -33,6 +33,20 @@
     },
     {
       "pos": 3,
+      "team": "Liverpool",
+      "crest": "https://crests.football-data.org/64.png",
+      "p": 17,
+      "w": 9,
+      "d": 5,
+      "l": 3,
+      "gf": 24,
+      "ga": 16,
+      "gd": 8,
+      "pts": 32,
+      "form": ""
+    },
+    {
+      "pos": 4,
       "team": "Man City",
       "crest": "https://crests.football-data.org/65.png",
       "p": 16,
@@ -43,20 +57,6 @@
       "ga": 21,
       "gd": 11,
       "pts": 31,
-      "form": ""
-    },
-    {
-      "pos": 4,
-      "team": "Liverpool",
-      "crest": "https://crests.football-data.org/64.png",
-      "p": 17,
-      "w": 8,
-      "d": 6,
-      "l": 3,
-      "gf": 23,
-      "ga": 16,
-      "gd": 7,
-      "pts": 30,
       "form": ""
     },
     {
@@ -103,20 +103,6 @@
     },
     {
       "pos": 8,
-      "team": "Hull City",
-      "crest": "https://crests.football-data.org/322.png",
-      "p": 17,
-      "w": 6,
-      "d": 7,
-      "l": 4,
-      "gf": 22,
-      "ga": 16,
-      "gd": 6,
-      "pts": 25,
-      "form": ""
-    },
-    {
-      "pos": 9,
       "team": "Newcastle",
       "crest": "https://crests.football-data.org/67.png",
       "p": 16,
@@ -127,6 +113,20 @@
       "ga": 21,
       "gd": 4,
       "pts": 25,
+      "form": ""
+    },
+    {
+      "pos": 9,
+      "team": "Hull City",
+      "crest": "https://crests.football-data.org/322.png",
+      "p": 17,
+      "w": 6,
+      "d": 6,
+      "l": 5,
+      "gf": 22,
+      "ga": 17,
+      "gd": 5,
+      "pts": 24,
       "form": ""
     },
     {
@@ -284,5 +284,13 @@
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Hull City",
+      "away": "Liverpool",
+      "hs": 0,
+      "as": 1,
+      "status": "IN_PLAY"
+    }
+  ]
 }
