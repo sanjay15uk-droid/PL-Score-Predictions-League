@@ -370,6 +370,21 @@ function addFixture(home, away){
   if(!isEditor || getGW(gwNum).locked || !home.trim() || !away.trim()) return;
   updateGW(gwNum, g => ({...g, fixtures:[...g.fixtures, {id:makeId("fx"), home:home.trim(), away:away.trim(), actualHome:"", actualAway:""}]}));
 }
+let editingFx = null;   // id of the fixture whose team names are being edited
+function startEditFixture(fxId){
+  if(!isEditor || getGW(gwNum).locked) return;
+  editingFx = fxId; render();
+}
+function cancelEditFixture(){ editingFx = null; render(); }
+function saveFixtureNames(fxId){
+  if(!isEditor || getGW(gwNum).locked) return;
+  const home = document.getElementById("editFxHome").value.trim();
+  const away = document.getElementById("editFxAway").value.trim();
+  if(!home || !away){ alert("Both team names are needed."); return; }
+  editingFx = null;
+  // Same fixture id, so predictions, scores and chips all stay attached
+  updateGW(gwNum, g => ({...g, fixtures: g.fixtures.map(f=>f.id===fxId?{...f, home, away}:f)}));
+}
 function removeFixture(fxId){
   if(!isEditor || getGW(gwNum).locked) return;
   updateGW(gwNum, g => {
@@ -820,12 +835,20 @@ function renderGameweek(){
       </div>
       ${isEditor ? `<div id="resultsStatus" style="font-size:12px;color:#666;margin:-2px 0 8px;">${resultsStatus}</div>` : ``}
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-        ${gw.fixtures.length===0 ? `<div class="empty">No fixtures added for this gameweek yet.</div>` : gw.fixtures.map(fx=>`
+        ${gw.fixtures.length===0 ? `<div class="empty">No fixtures added for this gameweek yet.</div>` : gw.fixtures.map(fx=> (editable && editingFx===fx.id) ? `
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid var(--gold);border-radius:8px;padding:8px 12px;">
+            <input type="text" id="editFxHome" aria-label="Home team" value="${esc(fx.home)}" onkeydown="if(event.key==='Enter')saveFixtureNames('${fx.id}')" style="flex:1;min-width:110px;" />
+            <span style="color:#999;font-size:14px;">v</span>
+            <input type="text" id="editFxAway" aria-label="Away team" value="${esc(fx.away)}" onkeydown="if(event.key==='Enter')saveFixtureNames('${fx.id}')" style="flex:1;min-width:110px;" />
+            <button class="addbtn btn" onclick="saveFixtureNames('${fx.id}')">Save</button>
+            <button class="btn" onclick="cancelEditFixture()" style="background:transparent;color:#666;">Cancel</button>
+          </div>` : `
           <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;">
             <div style="flex:1;font-size:14px;font-weight:500;">${esc(fx.home)} <span style="color:#999;font-weight:400;">v</span> ${esc(fx.away)}</div>
             <input type="number" min="0" class="scorebox" data-actual="${fx.id}:actualHome" value="${fx.actualHome}" placeholder="-" ${editable?'':'readonly'} />
             <span style="color:#999;">–</span>
             <input type="number" min="0" class="scorebox" data-actual="${fx.id}:actualAway" value="${fx.actualAway}" placeholder="-" ${editable?'':'readonly'} />
+            ${editable?`<button class="btn" onclick="startEditFixture('${fx.id}')" aria-label="Edit teams" title="Edit teams" style="background:transparent;padding:4px;">✏️</button>`:''}
             ${editable?`<button class="btn" data-removefx="${fx.id}" style="background:transparent;color:#999;">✕</button>`:''}
           </div>`).join("")}
       </div>
@@ -1410,8 +1433,8 @@ function onAddFixture(){
 function onAddMember(){
   addMember(document.getElementById("newMemberName").value);
 }
-function changeGW(delta){ pasteState.blocks=[]; pasteState.done=""; gwNum = Math.min(TOTAL_GAMEWEEKS, Math.max(1, gwNum+delta)); render(); }
-function jumpGW(v){ pasteState.blocks=[]; pasteState.done=""; gwNum = +v; render(); }
+function changeGW(delta){ editingFx=null; pasteState.blocks=[]; pasteState.done=""; gwNum = Math.min(TOTAL_GAMEWEEKS, Math.max(1, gwNum+delta)); render(); }
+function jumpGW(v){ editingFx=null; pasteState.blocks=[]; pasteState.done=""; gwNum = +v; render(); }
 
 // ---------- boot ----------
 (async function(){
