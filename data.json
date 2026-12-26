@@ -19078,10 +19078,978 @@
             "home": "0",
             "away": "1"
           }
+        },
+        "m_14": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "3"
+          }
+        },
+        "m_18": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "3"
+          }
+        },
+        "m_16": {
+          "fx_xfvu989": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_croq6d8": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_pz31ktk": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_z42rpvd": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "0",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_10": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "2",
+            "away": "3"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "1"
+          }
+        },
+        "m_z5zkffs": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "3"
+          }
+        },
+        "m_01": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_3kif0m0": {
+            "home": "3",
+            "away": "3"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "2",
+            "away": "1"
+          }
+        },
+        "m_03": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_13": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_85gsly9": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_3w6bzc1": {
+            "home": "3",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_a3k42on": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "2"
+          }
+        },
+        "m_11": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "3"
+          }
+        },
+        "m_20": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "2"
+          }
+        },
+        "m_12": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_gz85wti": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_07": {
+          "fx_xfvu989": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "0",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_a3k42on": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_06": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "0"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "3"
+          }
+        },
+        "m_08": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "2"
+          }
+        },
+        "m_ivspfdr": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_3w6bzc1": {
+            "home": "3",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "1"
+          }
+        },
+        "m_17": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_croq6d8": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "0",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "3"
+          }
+        },
+        "m_ztdegjm": {
+          "fx_xfvu989": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_05": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "1",
+            "away": "0"
+          },
+          "fx_njroqqr": {
+            "home": "0",
+            "away": "2"
+          },
+          "fx_u2tp1p3": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_jiq4qov": {
+            "home": "1",
+            "away": "3"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "2"
+          },
+          "fx_x58k9dz": {
+            "home": "0",
+            "away": "2"
+          }
+        },
+        "m_19": {
+          "fx_xfvu989": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_3w6bzc1": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_njroqqr": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_u2tp1p3": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_croq6d8": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_a3k42on": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_3kif0m0": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_jiq4qov": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_pz31ktk": {
+            "home": "2",
+            "away": "1"
+          },
+          "fx_x58k9dz": {
+            "home": "1",
+            "away": "2"
+          }
         }
       },
       "chips": {
         "m_02": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_14": {
+          "double": false,
+          "tripleFixtureId": "fx_xfvu989"
+        },
+        "m_18": {
+          "double": false,
+          "tripleFixtureId": null
+        },
+        "m_z42rpvd": {
+          "double": false,
+          "tripleFixtureId": "fx_jiq4qov"
+        },
+        "m_z5zkffs": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_16": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_01": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_85gsly9": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_11": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_gz85wti": {
+          "double": false,
+          "tripleFixtureId": "fx_xfvu989"
+        },
+        "m_07": {
+          "double": true,
+          "tripleFixtureId": null
+        },
+        "m_ztdegjm": {
           "double": true,
           "tripleFixtureId": null
         }
