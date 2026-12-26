@@ -1227,7 +1227,7 @@ function buildPasteBlocks(text, gw){
       problem = `Found ${scores.length} score${scores.length===1?"":"s"} but there are ${fixtures.length} fixtures`;
     }
     const g = guessMember(b.sender);
-    const chipNote = /double|triple|⚡|★|⭐/i.test(b.lines.join(" ")) ? "Mentions a chip (⚡/★) — set that by hand" : "";
+    const chipNote = /double|triple|⚡|★|⭐/i.test(b.lines.join(" ")) ? "Mentions a chip (⚡/★) — set it below" : "";
     out.push({sender:b.sender, key:senderKey(b.sender), memberId:g.id, how:g.how, preds, problem, warn, chipNote, include:!problem});
   });
   markDuplicates(out);
@@ -1303,7 +1303,17 @@ function readPaste(){
   render();
 }
 function clearPaste(){ pasteState = {open:true, text:"", blocks:[], done:""}; render(); }
-function setPasteMember(i, id){ const b=pasteState.blocks[i]; b.memberId=id; b.how=id?"picked":""; b.include=!b.problem; markDuplicates(pasteState.blocks); render(); }
+function setPasteMember(i, id){ const b=pasteState.blocks[i]; b.memberId=id; b.how=id?"picked":""; delete b.chip; b.include=!b.problem; markDuplicates(pasteState.blocks); render(); }
+// Chips for a pasted message: whatever you've picked here, otherwise what's
+// already set in the grid. "Used" = already played in another gameweek this half.
+function pasteChip(b){
+  const cur = getGW(gwNum).chips[b.memberId] || {};
+  const usage = chipUsageExcluding(b.memberId, seasonHalf(gwNum), gwNum);
+  const chip = {double:!!cur.double, tripleFixtureId:cur.tripleFixtureId||null, ...(b.chip||{})};
+  return {chip, doubleUsed: !cur.double && usage.double>=1, tripleUsed: !cur.tripleFixtureId && usage.triple>=1};
+}
+function setPasteDouble(i, on){ const b=pasteState.blocks[i]; b.chip={...(b.chip||{}), double:on}; render(); }
+function setPasteTriple(i, fxId){ const b=pasteState.blocks[i]; b.chip={...(b.chip||{}), tripleFixtureId:fxId||null}; render(); }
 function setPasteInclude(i, on){ pasteState.blocks[i].include = on; render(); }
 function applyPaste(){
   if(!isEditor || getGW(gwNum).locked) return;
@@ -1314,12 +1324,21 @@ function applyPaste(){
   if(dupe){ alert(`${DATA.members.find(m=>m.id===dupe).name.trim()} is ticked for two messages — untick one first.`); return; }
   DATA.aliases = {...(DATA.aliases||{})};
   use.forEach(b=>{ if(b.key) DATA.aliases[b.key] = b.memberId; });
-  const names = use.map(b=>DATA.members.find(m=>m.id===b.memberId).name.trim());
+  const chipSets = use.filter(b=>b.chip).map(b=>{
+    const {chip, doubleUsed, tripleUsed} = pasteChip(b);
+    return {id:b.memberId, chip:{double:chip.double && !doubleUsed, tripleFixtureId:tripleUsed ? null : chip.tripleFixtureId}};
+  });
+  const names = use.map(b=>{
+    const c = (chipSets.find(x=>x.id===b.memberId)||{}).chip || {};
+    return DATA.members.find(m=>m.id===b.memberId).name.trim() + (c.double?" ⚡":"") + (c.tripleFixtureId?" ★":"");
+  });
   pasteState = {open:true, text:"", blocks:[], done:`✓ Filled ${names.length} player${names.length===1?"":"s"}: ${names.join(", ")}. Check the grid, then tap Publish live.`};
   updateGW(gwNum, g=>{
     const predictions = {...g.predictions};
     use.forEach(b=>{ predictions[b.memberId] = {...(predictions[b.memberId]||{}), ...b.preds}; });
-    return {...g, predictions};
+    const chips = {...g.chips};
+    chipSets.forEach(x=>{ chips[x.id] = {...(chips[x.id]||{}), ...x.chip}; });
+    return {...g, predictions, chips};
   });
 }
 
@@ -1338,6 +1357,21 @@ function renderPastePanel(gw){
       : b.how==="guess" ? `<span style="color:#6B4E12;">best guess — check</span>`
       : b.how==="picked" ? `<span style="color:#0A5C39;">✓ will remember</span>`
       : `<span style="color:var(--red);">pick who this is</span>`;
+    const pc = b.memberId && !b.problem ? pasteChip(b) : null;
+    const chipHtml = pc ? `
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;padding:8px 10px;border-radius:8px;background:#F4F3EE;font-size:12px;">
+        <label style="display:flex;align-items:center;gap:8px;${pc.doubleUsed?'color:#999;':''}">
+          <input type="checkbox" ${pc.chip.double&&!pc.doubleUsed?'checked':''} ${pc.doubleUsed?'disabled':''} onchange="setPasteDouble(${i}, this.checked)" />
+          <span>⚡ Double Gameweek${pc.doubleUsed?' — already used this half':''}</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;${pc.tripleUsed?'color:#999;':''}">
+          <span>★ Triple Fixture${pc.tripleUsed?' — already used this half':''}</span>
+          ${pc.tripleUsed?'':`<select onchange="setPasteTriple(${i}, this.value)" style="flex:1;min-width:150px;">
+            <option value="">None</option>
+            ${(gw.fixtures||[]).map(fx=>`<option value="${fx.id}" ${pc.chip.tripleFixtureId===fx.id?'selected':''}>${esc(fx.home)} v ${esc(fx.away)}</option>`).join("")}
+          </select>`}
+        </label>
+      </div>` : ``;
     const scoreList = (gw.fixtures||[]).map(fx=>{
       const p = b.preds[fx.id];
       return `<div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:#555;">${esc(fx.home)} v ${esc(fx.away)}</span><span class="disp" style="font-weight:600;">${p?esc(p.home)+" – "+esc(p.away):"<span style='color:var(--red);'>?</span>"}</span></div>`;
@@ -1360,6 +1394,7 @@ function renderPastePanel(gw){
       ${b.problem ? `<div style="font-size:12px;color:var(--red);font-weight:600;margin-bottom:6px;">⚠ ${esc(b.problem)} — fix the text above and tap Read again, or enter this one by hand.</div>` : ``}
       ${b.warn ? `<div style="font-size:12px;color:#6B4E12;font-weight:600;margin-bottom:6px;">⚠ ${esc(b.warn)}</div>` : ``}
       ${b.chipNote ? `<div style="font-size:11px;color:#6B4E12;margin-bottom:6px;">⚡ ${b.chipNote}</div>` : ``}
+      ${chipHtml}
       <div style="font-size:12px;display:flex;flex-direction:column;gap:2px;">${scoreList}</div>
     </div>`;
   }).join("");
