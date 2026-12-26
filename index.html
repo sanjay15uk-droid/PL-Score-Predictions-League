@@ -664,6 +664,30 @@ function generateFixturesSummary(n){
   }
   return lines.join('\n');
 }
+// Who still has which chips for the half of the season gameweek n is in
+function chipsLeftText(n){
+  const half = seasonHalf(n), firstHalf = half==="H1";
+  const groups = {both:[], double:[], triple:[], none:[]};
+  sortedMembers().forEach(m=>{
+    const u = chipUsageSummary(m.id)[half];
+    const d = u.double===0, t = u.triple===0;
+    groups[d&&t ? "both" : d ? "double" : t ? "triple" : "none"].push(m.name.trim());
+  });
+  const lines = [`🃏 CHIPS LEFT – use them by Gameweek ${firstHalf?18:TOTAL_GAMEWEEKS}!`];
+  if(firstHalf) lines.push(`They refresh in GW19 and unused ones don't carry over.`);
+  [["⚡★ Both left","both"],["⚡ Double Gameweek only","double"],["★ Triple Fixture only","triple"],["❌ None left","none"]].forEach(([title,k])=>{
+    if(groups[k].length) lines.push("", title, ...groups[k].map(name=>`• ${name}`));
+  });
+  return lines.join("\n");
+}
+async function copyChipsLeft(){
+  const text = chipsLeftText(gwNum);
+  try{
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById("copyChipsBtn");
+    if(btn){ const old = btn.textContent; btn.textContent = "✓ Copied!"; setTimeout(()=>{ btn.textContent = old; }, 2000); }
+  }catch(e){ window.prompt("Copy this text manually:", text); }
+}
 async function copyFixturesSummary(){
   const text = generateFixturesSummary(gwNum);
   try{
@@ -832,6 +856,7 @@ function renderGameweek(){
         <h3 style="font-size:13px;text-transform:uppercase;color:#666;margin:0;">Fixtures &amp; actual scores</h3>
         ${gw.fixtures.length>0 && isEditor ? `<button class="btn" onclick="fetchResultsNow()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--navy);">🔄 Get latest results</button>` : ``}
         ${gw.fixtures.length>0 ? `<button id="copyFixturesBtn" class="btn" onclick="copyFixturesSummary()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;gap:5px;">📋 Copy Fixtures for WhatsApp</button>` : ``}
+        ${DATA.members.length>0 ? `<button id="copyChipsBtn" class="btn" onclick="copyChipsLeft()" style="font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;gap:5px;">🃏 Copy chips left</button>` : ``}
       </div>
       ${isEditor ? `<div id="resultsStatus" style="font-size:12px;color:#666;margin:-2px 0 8px;">${resultsStatus}</div>` : ``}
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
