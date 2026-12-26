@@ -19038,7 +19038,12 @@
           }
         }
       },
-      "chips": {}
+      "chips": {
+        "m_02": {
+          "double": true,
+          "tripleFixtureId": null
+        }
+      }
     }
   },
   "prize": {
