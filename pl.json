@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:29:34.967Z",
+  "updated": "2026-12-26T22:21:04.213Z",
   "season": "2026/27",
   "matchday": 17,
   "table": [
@@ -19,6 +19,20 @@
     },
     {
       "pos": 2,
+      "team": "Man City",
+      "crest": "https://crests.football-data.org/65.png",
+      "p": 17,
+      "w": 10,
+      "d": 4,
+      "l": 3,
+      "gf": 34,
+      "ga": 22,
+      "gd": 12,
+      "pts": 34,
+      "form": ""
+    },
+    {
+      "pos": 3,
       "team": "Brighton",
       "crest": "https://crests.football-data.org/397.png",
       "p": 17,
@@ -32,31 +46,17 @@
       "form": ""
     },
     {
-      "pos": 3,
+      "pos": 4,
       "team": "Liverpool",
       "crest": "https://crests.football-data.org/64.png",
       "p": 17,
-      "w": 9,
-      "d": 5,
+      "w": 8,
+      "d": 6,
       "l": 3,
       "gf": 24,
-      "ga": 16,
-      "gd": 8,
-      "pts": 32,
-      "form": ""
-    },
-    {
-      "pos": 4,
-      "team": "Man City",
-      "crest": "https://crests.football-data.org/65.png",
-      "p": 16,
-      "w": 9,
-      "d": 4,
-      "l": 3,
-      "gf": 32,
-      "ga": 21,
-      "gd": 11,
-      "pts": 31,
+      "ga": 17,
+      "gd": 7,
+      "pts": 30,
       "form": ""
     },
     {
@@ -103,30 +103,30 @@
     },
     {
       "pos": 8,
-      "team": "Newcastle",
-      "crest": "https://crests.football-data.org/67.png",
-      "p": 16,
-      "w": 7,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 21,
-      "gd": 4,
+      "team": "Hull City",
+      "crest": "https://crests.football-data.org/322.png",
+      "p": 17,
+      "w": 6,
+      "d": 7,
+      "l": 4,
+      "gf": 23,
+      "ga": 17,
+      "gd": 6,
       "pts": 25,
       "form": ""
     },
     {
       "pos": 9,
-      "team": "Hull City",
-      "crest": "https://crests.football-data.org/322.png",
+      "team": "Newcastle",
+      "crest": "https://crests.football-data.org/67.png",
       "p": 17,
-      "w": 6,
-      "d": 6,
-      "l": 5,
-      "gf": 22,
-      "ga": 17,
-      "gd": 5,
-      "pts": 24,
+      "w": 7,
+      "d": 4,
+      "l": 6,
+      "gf": 26,
+      "ga": 23,
+      "gd": 3,
+      "pts": 25,
       "form": ""
     },
     {
@@ -284,13 +284,5 @@
       "form": ""
     }
   ],
-  "live": [
-    {
-      "home": "Hull City",
-      "away": "Liverpool",
-      "hs": 0,
-      "as": 1,
-      "status": "IN_PLAY"
-    }
-  ]
+  "live": []
 }
