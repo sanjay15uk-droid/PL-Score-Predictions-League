@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T22:21:04.213Z",
+  "updated": "2026-12-27T15:44:08.269Z",
   "season": "2026/27",
   "matchday": 17,
   "table": [
@@ -103,6 +103,20 @@
     },
     {
       "pos": 8,
+      "team": "Chelsea",
+      "crest": "https://crests.football-data.org/61.png",
+      "p": 17,
+      "w": 8,
+      "d": 2,
+      "l": 7,
+      "gf": 33,
+      "ga": 30,
+      "gd": 3,
+      "pts": 26,
+      "form": ""
+    },
+    {
+      "pos": 9,
       "team": "Hull City",
       "crest": "https://crests.football-data.org/322.png",
       "p": 17,
@@ -116,7 +130,7 @@
       "form": ""
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Newcastle",
       "crest": "https://crests.football-data.org/67.png",
       "p": 17,
@@ -127,20 +141,6 @@
       "ga": 23,
       "gd": 3,
       "pts": 25,
-      "form": ""
-    },
-    {
-      "pos": 10,
-      "team": "Chelsea",
-      "crest": "https://crests.football-data.org/61.png",
-      "p": 16,
-      "w": 7,
-      "d": 2,
-      "l": 7,
-      "gf": 30,
-      "ga": 29,
-      "gd": 1,
-      "pts": 23,
       "form": ""
     },
     {
@@ -217,13 +217,13 @@
       "pos": 16,
       "team": "Coventry City",
       "crest": "https://crests.football-data.org/1076.png",
-      "p": 16,
+      "p": 17,
       "w": 5,
       "d": 1,
-      "l": 10,
-      "gf": 17,
-      "ga": 34,
-      "gd": -17,
+      "l": 11,
+      "gf": 18,
+      "ga": 37,
+      "gd": -19,
       "pts": 16,
       "form": ""
     },
@@ -284,5 +284,13 @@
       "form": ""
     }
   ],
-  "live": []
+  "live": [
+    {
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "hs": 1,
+      "as": 3,
+      "status": "IN_PLAY"
+    }
+  ]
 }
