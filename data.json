@@ -20054,6 +20054,82 @@
           "tripleFixtureId": null
         }
       }
+    },
+    "18": {
+      "fixtures": [
+        {
+          "id": "fx_wxvxcrm",
+          "home": "Hull",
+          "away": "Leeds",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_3z2du7x",
+          "home": "Spurs",
+          "away": "Brighton",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_njxgeft",
+          "home": "Everton",
+          "away": "Man City",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_y9vawz7",
+          "home": "Coventry",
+          "away": "Brentford",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_kzjl7b7",
+          "home": "Crystal Palace",
+          "away": "Bournemouth",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_s4yt3ni",
+          "home": "Fulham",
+          "away": "Arsenal",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_6kyeyqa",
+          "home": "Man Utd",
+          "away": "Sunderland",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_jvzntkv",
+          "home": "Newcastle",
+          "away": "Nott’m Forest",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_di7j5qt",
+          "home": "Aston Villa",
+          "away": "Liverpool",
+          "actualHome": "",
+          "actualAway": ""
+        },
+        {
+          "id": "fx_4x9vg9d",
+          "home": "Ipswich",
+          "away": "Chelsea",
+          "actualHome": "",
+          "actualAway": ""
+        }
+      ],
+      "predictions": {},
+      "chips": {}
     }
   },
   "prize": {
@@ -20090,6 +20166,6 @@
     "m_15": 10,
     "m_18": 76
   },
-  "currentGameweek": 17,
+  "currentGameweek": 18,
   "aliases": {}
 }
