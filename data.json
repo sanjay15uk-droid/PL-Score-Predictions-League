@@ -20061,15 +20061,15 @@
           "id": "fx_wxvxcrm",
           "home": "Hull",
           "away": "Leeds",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "5"
         },
         {
           "id": "fx_3z2du7x",
           "home": "Spurs",
           "away": "Brighton",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "1",
+          "actualAway": "1"
         },
         {
           "id": "fx_njxgeft",
