@@ -20082,50 +20082,50 @@
           "id": "fx_y9vawz7",
           "home": "Coventry",
           "away": "Brentford",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "1",
+          "actualAway": "3"
         },
         {
           "id": "fx_kzjl7b7",
           "home": "Crystal Palace",
           "away": "Bournemouth",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "2"
         },
         {
           "id": "fx_s4yt3ni",
           "home": "Fulham",
           "away": "Arsenal",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "1",
+          "actualAway": "2"
         },
         {
           "id": "fx_6kyeyqa",
           "home": "Man Utd",
           "away": "Sunderland",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "2",
+          "actualAway": "0"
         },
         {
           "id": "fx_jvzntkv",
           "home": "Newcastle",
           "away": "Nott’m Forest",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "2",
+          "actualAway": "2"
         },
         {
           "id": "fx_di7j5qt",
           "home": "Aston Villa",
           "away": "Liverpool",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "2",
+          "actualAway": "5"
         },
         {
           "id": "fx_4x9vg9d",
           "home": "Ipswich",
           "away": "Chelsea",
-          "actualHome": "",
-          "actualAway": ""
+          "actualHome": "0",
+          "actualAway": "4"
         }
       ],
       "predictions": {
