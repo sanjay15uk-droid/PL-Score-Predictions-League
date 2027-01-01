@@ -661,6 +661,8 @@ function generateFixturesSummary(n){
     lines.push('(No fixtures added yet)');
   } else {
     gw.fixtures.forEach((fx,i)=> lines.push(`${i+1}. ${fx.home} v ${fx.away}`));
+    const deadline = deadlineText(gw);
+    lines.push('', deadline ? `🗓️ Deadline: *${deadline}*` : `🗓️ Deadline: 1 min before the first kick-off`, `Miss it and it's 0 points for the week!`);
   }
   return lines.join('\n');
 }
@@ -1287,7 +1289,8 @@ function deadlineText(gw){
   const part = o => new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/London", ...o}).format(d);
   const [h, m] = part({hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).split(":").map(Number);
   const day = `${part({weekday:"long"})} ${part({day:"numeric"})} ${part({month:"long"})}`;
-  return `${day}, ${h%12||12}:${String(m).padStart(2,"0")}${h<12?"am":"pm"}`;
+  // "at", not a comma: the paste box splits on commas and could read "8:14pm" as a score
+  return `${day} at ${h%12||12}:${String(m).padStart(2,"0")}${h<12?"am":"pm"}`;
 }
 function reminderText(n){
   const gw = getGW(n); const out = outstandingPlayers(gw);
