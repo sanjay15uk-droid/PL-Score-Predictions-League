@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T08:50:54.171Z",
+  "updated": "2027-01-01T22:20:26.892Z",
   "season": "2026/27",
   "matchday": 19,
   "table": [
@@ -47,6 +47,20 @@
     },
     {
       "pos": 4,
+      "team": "Leeds",
+      "crest": "https://crests.football-data.org/341.png",
+      "p": 19,
+      "w": 9,
+      "d": 6,
+      "l": 4,
+      "gf": 30,
+      "ga": 15,
+      "gd": 15,
+      "pts": 33,
+      "form": ""
+    },
+    {
+      "pos": 5,
       "team": "Liverpool",
       "crest": "https://crests.football-data.org/64.png",
       "p": 18,
@@ -57,20 +71,6 @@
       "ga": 19,
       "gd": 10,
       "pts": 33,
-      "form": ""
-    },
-    {
-      "pos": 5,
-      "team": "Leeds",
-      "crest": "https://crests.football-data.org/341.png",
-      "p": 18,
-      "w": 8,
-      "d": 6,
-      "l": 4,
-      "gf": 27,
-      "ga": 14,
-      "gd": 13,
-      "pts": 30,
       "form": ""
     },
     {
@@ -189,13 +189,13 @@
       "pos": 14,
       "team": "Everton",
       "crest": "https://crests.football-data.org/62.png",
-      "p": 18,
+      "p": 19,
       "w": 4,
       "d": 7,
-      "l": 7,
-      "gf": 18,
-      "ga": 25,
-      "gd": -7,
+      "l": 8,
+      "gf": 19,
+      "ga": 28,
+      "gd": -9,
       "pts": 19,
       "form": ""
     },
