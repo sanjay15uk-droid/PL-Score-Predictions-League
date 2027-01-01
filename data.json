@@ -21150,7 +21150,50 @@
           "actualAway": ""
         }
       ],
-      "predictions": {},
+      "predictions": {
+        "m_04": {
+          "fx_839yht6": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_qydo334": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_dlwdthn": {
+            "home": "4",
+            "away": "0"
+          },
+          "fx_us7g0sr": {
+            "home": "1",
+            "away": "1"
+          },
+          "fx_540sg3e": {
+            "home": "5",
+            "away": "0"
+          },
+          "fx_wk9sqk5": {
+            "home": "3",
+            "away": "0"
+          },
+          "fx_1psh1lg": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_8jxd6xj": {
+            "home": "1",
+            "away": "2"
+          },
+          "fx_sutcups": {
+            "home": "3",
+            "away": "2"
+          },
+          "fx_mk5g9fv": {
+            "home": "2",
+            "away": "1"
+          }
+        }
+      },
       "chips": {}
     }
   },
