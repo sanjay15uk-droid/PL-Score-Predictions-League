@@ -73,7 +73,12 @@ async function main(){
     live: (matches.matches||[]).filter(m=>["IN_PLAY","PAUSED"].includes(m.status)).map(m=>({
       home: showName(m.homeTeam), away: showName(m.awayTeam),
       hs: m.score.fullTime.home, as: m.score.fullTime.away, status: m.status
-    }))
+    })),
+    // Confirmed kick-off times, for the deadline in the WhatsApp reminder.
+    // SCHEDULED = time not confirmed yet; POSTPONED etc. have no real time.
+    kickoffs: Object.fromEntries((matches.matches||[])
+      .filter(m=>m.utcDate && !["SCHEDULED","POSTPONED","SUSPENDED","CANCELLED"].includes(m.status))
+      .map(m=>[`${teamKey(m.homeTeam.name)}|${teamKey(m.awayTeam.name)}`, m.utcDate]))
   };
   const oldPl = fs.existsSync("pl.json") ? JSON.parse(fs.readFileSync("pl.json","utf8")) : null;
   const plChanged = !oldPl || JSON.stringify({...oldPl, updated:0}) !== JSON.stringify({...pl, updated:0});

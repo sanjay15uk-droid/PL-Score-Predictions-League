@@ -1277,6 +1277,18 @@ function predStatus(gw, memberId){
 function outstandingPlayers(gw){
   return sortedMembers().map(m=>({m, ...predStatus(gw, m.id)})).filter(x=>x.missing.length>0);
 }
+// Deadline = 1 minute before the gameweek's first kick-off (times come from pl.json).
+// Returns "" unless every fixture's time is known, so it can never show one that's too late.
+function deadlineText(gw){
+  const ko = (PL && PL.kickoffs) || {};
+  const times = (gw.fixtures||[]).map(f=>new Date(ko[`${teamKey(f.home)}|${teamKey(f.away)}`]).getTime());
+  if(!times.length || times.some(isNaN)) return "";
+  const d = new Date(Math.min(...times) - 60000);
+  const part = o => new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/London", ...o}).format(d);
+  const [h, m] = part({hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).split(":").map(Number);
+  const day = `${part({weekday:"long"})} ${part({day:"numeric"})} ${part({month:"long"})}`;
+  return `${day}, ${h%12||12}:${String(m).padStart(2,"0")}${h<12?"am":"pm"}`;
+}
 function reminderText(n){
   const gw = getGW(n); const out = outstandingPlayers(gw);
   const lines = [`⏰ Gameweek ${n} predictions still needed from:`, ``];
@@ -1285,7 +1297,10 @@ function reminderText(n){
     if(x.done===0) lines.push(`• ${name}`);
     else lines.push(`• ${name} — missing ${x.missing.map(f=>f.home+" v "+f.away).join(", ")}`);
   });
-  lines.push(``, `Get them in before 1 min to kick-off — miss the deadline and it's 0 points for the week! ⚽`);
+  const deadline = deadlineText(gw);
+  lines.push(``);
+  if(deadline) lines.push(`🗓️ Deadline: *${deadline}*`, ``, `Miss it and it's 0 points for the week! ⚽`);
+  else lines.push(`Get them in before 1 min to kick-off — miss the deadline and it's 0 points for the week! ⚽`);
   return lines.join("\n");
 }
 async function copyReminder(){
