@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T16:57:25.425Z",
+  "updated": "2027-01-02T17:23:39.459Z",
   "season": "2026/27",
   "matchday": 19,
   "table": [
@@ -78,13 +78,13 @@
       "team": "Brentford",
       "crest": "https://crests.football-data.org/402.png",
       "p": 19,
-      "w": 8,
-      "d": 8,
+      "w": 7,
+      "d": 9,
       "l": 3,
       "gf": 36,
-      "ga": 21,
-      "gd": 15,
-      "pts": 32,
+      "ga": 22,
+      "gd": 14,
+      "pts": 30,
       "form": ""
     },
     {
@@ -243,6 +243,20 @@
     },
     {
       "pos": 18,
+      "team": "Crystal Palace",
+      "crest": "https://crests.football-data.org/354.png",
+      "p": 19,
+      "w": 3,
+      "d": 5,
+      "l": 11,
+      "gf": 27,
+      "ga": 45,
+      "gd": -18,
+      "pts": 14,
+      "form": ""
+    },
+    {
+      "pos": 19,
       "team": "Fulham",
       "crest": "https://crests.football-data.org/63.png",
       "p": 19,
@@ -252,20 +266,6 @@
       "gf": 16,
       "ga": 30,
       "gd": -14,
-      "pts": 13,
-      "form": ""
-    },
-    {
-      "pos": 19,
-      "team": "Crystal Palace",
-      "crest": "https://crests.football-data.org/354.png",
-      "p": 19,
-      "w": 3,
-      "d": 4,
-      "l": 12,
-      "gf": 26,
-      "ga": 45,
-      "gd": -19,
       "pts": 13,
       "form": ""
     },
@@ -284,43 +284,7 @@
       "form": ""
     }
   ],
-  "live": [
-    {
-      "home": "Brentford",
-      "away": "Crystal Palace",
-      "hs": 4,
-      "as": 3,
-      "status": "IN_PLAY"
-    },
-    {
-      "home": "Arsenal",
-      "away": "Ipswich",
-      "hs": 2,
-      "as": 0,
-      "status": "IN_PLAY"
-    },
-    {
-      "home": "Sunderland",
-      "away": "Hull City",
-      "hs": 0,
-      "as": 1,
-      "status": "IN_PLAY"
-    },
-    {
-      "home": "Liverpool",
-      "away": "Coventry City",
-      "hs": 2,
-      "as": 1,
-      "status": "IN_PLAY"
-    },
-    {
-      "home": "Nott'm Forest",
-      "away": "Fulham",
-      "hs": 1,
-      "as": 0,
-      "status": "IN_PLAY"
-    }
-  ],
+  "live": [],
   "kickoffs": {
     "arsenal|coventry": "2026-08-21T19:00:00Z",
     "hull|united": "2026-08-22T11:30:00Z",
